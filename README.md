@@ -25,16 +25,21 @@ configuration, blocklist data, and history live in an encrypted local database.
 
 ## 🛡️ Features
 
+> Features marked **(v1.0.4)** are only in the [v1.0.4 pre-release](https://github.com/Obstruo-Security/Obstruo-Resolve/releases/tag/v1.0.4).
+> The current stable download, v1.0.3, does not include them.
+
 **Content filtering**
 - System-wide blocking across every browser and app — filtering happens below
   the application layer, so it can't be sidestepped by switching browsers.
-- Curated, categorized built-in blocklist (adult, chat, games, AI-adult,
-  malware) plus your own custom rules, with per-category on/off toggles.
-- **SafeSearch enforcement** for Google, YouTube (Moderate or Strict), and Bing,
+- Curated built-in blocklist of 5,900+ domains (adult, adult chat, adult games,
+  AI-adult) plus your own custom rules, with per-category on/off toggles.
+- Malware and bypass (VPN/proxy) categories are supported but **ship empty**; they
+  only block what a blocklist feed you configure puts in them.
+- **SafeSearch enforcement (v1.0.4)** for Google, YouTube (Moderate or Strict), and Bing,
   applied at the DNS layer. On by default; DuckDuckGo offers no DNS mechanism and
   is reported honestly as unsupported.
-- Optional signed **blocklist-feed sync** so the built-in list can be refreshed
-  from a source you configure.
+- Optional **blocklist-feed sync** over HTTPS, to add domains from a source you
+  configure. Feeds are not signature-checked, so only use a source you trust.
 
 **Bypass resistance**
 - Pins system DNS to the local resolver and blocks queries to any other DNS
@@ -47,8 +52,8 @@ configuration, blocklist data, and history live in an encrypted local database.
 **Control & safety**
 - PIN- or password-gated changes, with a recovery code and optional **Windows
   Hello** unlock.
-- **Temporary rules** — custom blocks and allow-list exceptions can auto-expire
-  (15 minutes to 1 week); when one lapses, the dashboard says so.
+- **Temporary blocks (v1.0.4)** — a custom block can lift itself after 15 minutes,
+  1 hour, 1 day, or 1 week. Allow-list exceptions stay until you remove them.
 - **Emergency pause** with a hard maximum duration, a cooldown between uses, and
   automatic resume — it can't be chained into a permanent bypass.
 - **Self-protection** — a watchdog process keeps the service alive, a tamper
@@ -58,9 +63,10 @@ configuration, blocklist data, and history live in an encrypted local database.
 **Visibility**
 - Live activity feed, per-category metrics, and uptime — every number comes from
   the running service, not placeholder text.
-- Bypass attempts are recorded as incidents.
-- Export the activity log to CSV or JSON. Logs auto-wipe on a configurable
-  schedule (30-day default).
+- Blocked lookups in the bypass category are recorded as incidents **(v1.0.4)**.
+  That category ships empty, so this needs a feed that fills it.
+- Export the activity log to CSV or JSON **(v1.0.4)**.
+- Logs auto-wipe on a configurable schedule (30-day default).
 - Optional **LAN mode** (off by default) to filter DNS for other devices on the
   local network that point at this machine.
 
@@ -111,6 +117,8 @@ Download the latest `Obstruo-vX.Y.Z-win-x64.zip` from the
 [Releases](https://github.com/Obstruo-Security/Obstruo-Resolve/releases) page, extract it, and
 run `Obstruo.Installer.exe` (installation registers a Windows service and
 requires administrator approval).
+
+> The release marked **Latest** is the stable one. v1.0.4 is a pre-release for testing.
 
 > Builds are currently **self-signed**, so Windows SmartScreen will warn on
 > machines that don't already trust the certificate. Verify the download against

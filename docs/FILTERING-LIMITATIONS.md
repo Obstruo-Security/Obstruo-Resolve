@@ -46,9 +46,10 @@ them completely:
 3. **Encrypted SNI / ECH.** Even when DNS is filtered, encrypted ClientHello can
    hide which site is being reached over an allowed IP/CDN.
 4. **VPNs and proxies.** A full-tunnel VPN carries DNS *inside* the tunnel,
-   bypassing the local proxy entirely. (Obstruo blocks known VPN/proxy *domains*
-   under the `Bypass` category, which stops casual setup but not a pre-configured
-   or portable client.)
+   bypassing the local proxy entirely. Obstruo does **not** block VPN or proxy
+   sites out of the box: the `Bypass` category exists for them but ships empty.
+   Filling it from a blocklist feed can stop casual setup, but not a
+   pre-configured or portable client.
 5. **Alternate networks.** A phone hotspot, a different Wi-Fi, or a live-USB OS
    sidesteps the machine entirely.
 6. **The hosts file (admin only).** An administrator can map a blocked domain
@@ -69,8 +70,8 @@ DNS filtering is one layer. For a stronger posture, combine it with:
   resolver, so other devices are covered too.
 - **OS-level parental controls** (Microsoft Family Safety, screen time) for
   app-install and account restrictions Obstruo doesn't manage.
-- **Keeping the `Bypass` category enabled and the blocklist synced** so new
-  VPN/proxy/DoH domains are picked up.
+- **A blocklist feed that includes VPN/proxy/DoH domains** under the `Bypass`
+  category, kept enabled and synced (see [BLOCKLIST-FEED.md](BLOCKLIST-FEED.md)).
 
 ## The honest summary
 

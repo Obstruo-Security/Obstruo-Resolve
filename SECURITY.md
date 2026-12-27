@@ -12,7 +12,7 @@ If you discover a vulnerability, a privacy issue, or behavior that could
 compromise user safety, please report it responsibly:
 
 - **Preferred (private):** use GitHub's confidential
-  [security report form](https://github.com/DarkNem4377/Obstruo-Security/security/advisories/new)
+  [security report form](https://github.com/Obstruo-Security/Obstruo-Resolve/security/advisories/new)
   (Security tab → "Report a vulnerability").
 - Alternatively, email **obstruo.software@gmail.com** with the details.
 - Please do **not** post working exploit details in a public issue before

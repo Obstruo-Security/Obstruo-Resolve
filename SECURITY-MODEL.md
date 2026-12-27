@@ -1,4 +1,4 @@
-# Obstruo Security — Threat Model
+# Obstruo Resolve — Threat Model
 
 **Status:** Living document · matches the current release
 **Publisher:** DarkNem4377 · obstruo.software@gmail.com
@@ -81,7 +81,7 @@ Obstruo does **not**:
 
 ## 6. Reporting a vulnerability
 
-If you find a way for a **non-administrator user** to disable, bypass, or read Obstruo's data (Scenario A break), that is a security vulnerability. Report it privately via GitHub's [security report form](https://github.com/DarkNem4377/Obstruo-Security/security/advisories/new) (preferred), or email **obstruo.software@gmail.com** — full policy in [SECURITY.md](SECURITY.md). Please allow reasonable time for a fix before public disclosure.
+If you find a way for a **non-administrator user** to disable, bypass, or read Obstruo's data (Scenario A break), that is a security vulnerability. Report it privately via GitHub's [security report form](https://github.com/Obstruo-Security/Obstruo-Resolve/security/advisories/new) (preferred), or email **obstruo.software@gmail.com** — full policy in [SECURITY.md](SECURITY.md). Please allow reasonable time for a fix before public disclosure.
 
 Findings of the form "an administrator can remove it" are acknowledged here in advance (§1B) and are not vulnerabilities — but creative reductions of the *effort* required in Scenario B are still welcome reports; friction is the product.
 

@@ -1,12 +1,12 @@
-![Obstruo Security — Windows DNS-layer content filtering, blocked before it loads](readme-assets/welcome-banner.png)
+![Obstruo Resolve — Windows DNS-layer content filtering, blocked before it loads](readme-assets/welcome-banner.png)
 
-# Obstruo Security
+# Obstruo Resolve
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Latest release](https://img.shields.io/github/v/release/DarkNem4377/Obstruo-Security)](https://github.com/DarkNem4377/Obstruo-Security/releases/latest)
-[![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6)](https://github.com/DarkNem4377/Obstruo-Security)
+[![Latest release](https://img.shields.io/github/v/release/Obstruo-Security/Obstruo-Resolve)](https://github.com/Obstruo-Security/Obstruo-Resolve/releases/latest)
+[![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6)](https://github.com/Obstruo-Security/Obstruo-Resolve)
 
-**Windows DNS-layer content filtering and bypass-resistant parental control, by [DarkNem4377](https://github.com/DarkNem4377).**
+**Windows DNS-layer content filtering and bypass-resistant parental control. An [Obstruo Security](https://github.com/Obstruo-Security) project by [DarkNem4377](https://github.com/DarkNem4377).**
 
 Obstruo filters the internet at the DNS layer for an entire Windows machine. A
 background Windows service runs a local DNS resolver that returns `NXDOMAIN` for
@@ -15,6 +15,9 @@ the common ways around a DNS filter, and defends itself against being switched
 off. A separate, non-elevated dashboard lets a parent — or a person practising
 self-control — manage rules behind a PIN. Nothing leaves the machine: all
 configuration, blocklist data, and history live in an encrypted local database.
+
+> Formerly named **Obstruo Security**, which is now the name of the project family.
+> The app itself still shows the old name until its next release.
 
 *Platform: Windows 10/11 · Runtime: .NET 10 · Architecture: x64*
 
@@ -105,7 +108,7 @@ schedule.
 ## 📦 Installation
 
 Download the latest `Obstruo-vX.Y.Z-win-x64.zip` from the
-[Releases](https://github.com/DarkNem4377/Obstruo-Security/releases) page, extract it, and
+[Releases](https://github.com/Obstruo-Security/Obstruo-Resolve/releases) page, extract it, and
 run `Obstruo.Installer.exe` (installation registers a Windows service and
 requires administrator approval).
 
@@ -162,7 +165,7 @@ pwsh ./scripts/sign-selfsigned.ps1 -Path ./publish -Trust   # elevated shell
 
 ## 📄 License
 
-Obstruo Security is open source under the **[Apache License 2.0](LICENSE)** — you
+Obstruo Resolve is open source under the **[Apache License 2.0](LICENSE)** — you
 are free to use, modify, and redistribute it, including commercially, subject to
 the terms of the license (see also [NOTICE](NOTICE)).
 

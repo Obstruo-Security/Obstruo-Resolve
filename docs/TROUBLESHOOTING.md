@@ -16,7 +16,7 @@ Expected. The first public build is **not code-signed yet**, so Microsoft
 SmartScreen has no reputation for it.
 
 1. Verify the download first: compare the SHA-256 printed on the
-   [release page](https://github.com/DarkNem4377/Obstruo-Security/releases/latest)
+   [release page](https://github.com/Obstruo-Security/Obstruo-Resolve/releases/latest)
    against your file — in PowerShell: `Get-FileHash .\Obstruo-v1.0.3-win-x64.zip`.
 2. If it matches, click **More info → Run anyway**.
 
@@ -141,7 +141,7 @@ code are all lost, only an administrator can remove Obstruo manually — see
 
 ## Reporting a bug
 
-Please **[open an issue](https://github.com/DarkNem4377/Obstruo-Security/issues)**
+Please **[open an issue](https://github.com/Obstruo-Security/Obstruo-Resolve/issues)**
 with:
 
 - **Build version** and the **SHA-256** you verified.

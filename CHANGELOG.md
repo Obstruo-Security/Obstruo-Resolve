@@ -1,3 +1,20 @@
+# Obstruo Resolve v1.0.5 (unreleased)
+
+## ✨ Added
+
+- **VPN and proxy blocking.** The Bypass category now ships with 55 well-known VPN, web proxy, and Tor sites. It was empty before, so these sites resolved and no incident was ever opened. Existing installs pick up the list on upgrade.
+
+## 🛠️ Fixed
+
+- **One incident per attempt, not per lookup.** Repeat lookups of the same site from the same device within an hour join the incident that is already open. An installed VPN client retries constantly and would otherwise open one every time.
+- **Incidents now expire with the activity log.** Their titles contain the blocked site, but log retention never deleted them.
+
+## ⚠️ Before upgrading
+
+- If you use one of these VPNs yourself, its site and possibly its app will stop working. Built-in entries can't be whitelisted one by one, and existing whitelist entries for them are removed. To allow them, turn off the **Bypass** category in Settings.
+
+---
+
 # Obstruo Security v1.0.4
 
 **Feature release.** Closes a batch of gaps found in a full code audit: SafeSearch is now actually enforced, bypass attempts become real incidents, the activity log can be exported, and custom blocks can be temporary. Existing installs upgrade in place — the new settings seed automatically and an additive schema migration adds the temporary-block column.

@@ -26,15 +26,18 @@ configuration, blocklist data, and history live in an encrypted local database.
 ## 🛡️ Features
 
 > Features marked **(v1.0.4)** are only in the [v1.0.4 pre-release](https://github.com/Obstruo-Security/Obstruo-Resolve/releases/tag/v1.0.4).
-> The current stable download, v1.0.3, does not include them.
+> The current stable download, v1.0.3, does not include them. **(v1.0.5)** marks what
+> is in the source code but not released yet.
 
 **Content filtering**
 - System-wide blocking across every browser and app — filtering happens below
   the application layer, so it can't be sidestepped by switching browsers.
 - Curated built-in blocklist of 5,900+ domains (adult, adult chat, adult games,
   AI-adult) plus your own custom rules, with per-category on/off toggles.
-- Malware and bypass (VPN/proxy) categories are supported but **ship empty**; they
-  only block what a blocklist feed you configure puts in them.
+- **VPN and proxy blocking (v1.0.5)** — a starter list of 55 well-known VPN, web
+  proxy, and Tor sites. In v1.0.4 and earlier this bypass category ships empty.
+- The malware category is supported but **ships empty**; it only blocks what a
+  blocklist feed you configure puts in it.
 - **SafeSearch enforcement (v1.0.4)** for Google, YouTube (Moderate or Strict), and Bing,
   applied at the DNS layer. On by default; DuckDuckGo offers no DNS mechanism and
   is reported honestly as unsupported.
@@ -63,8 +66,8 @@ configuration, blocklist data, and history live in an encrypted local database.
 **Visibility**
 - Live activity feed, per-category metrics, and uptime — every number comes from
   the running service, not placeholder text.
-- Blocked lookups in the bypass category are recorded as incidents **(v1.0.4)**.
-  That category ships empty, so this needs a feed that fills it.
+- Blocked VPN and proxy lookups are recorded as incidents **(v1.0.5)**. v1.0.4 can
+  do this only with a feed that fills the bypass category.
 - Export the activity log to CSV or JSON **(v1.0.4)**.
 - Logs auto-wipe on a configurable schedule (30-day default).
 - Optional **LAN mode** (off by default) to filter DNS for other devices on the

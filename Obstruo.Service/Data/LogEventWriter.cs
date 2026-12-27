@@ -131,10 +131,10 @@ public sealed class LogEventWriter : IDisposable
 
             foreach (var r in batch)
             {
-                // Bypass attempts open an incident (in this same transaction) and
-                // link the event to it. Everything else has a null incident_id.
+                // Bypass attempts open an incident (in this same transaction), or join
+                // the one already open for that site, and link the event to it. Everything else has a null incident_id.
                 long? incidentId = r.CreatesIncident
-                    ? _incidents.Create(conn, tx, r.Timestamp, r.Severity,
+                    ? _incidents.OpenOrReuse(conn, tx, r.Timestamp, r.Severity,
                         IncidentRepository.BuildBypassTitle(r.Domain), r.DeviceName, r.Mitre)
                     : null;
 

@@ -1028,8 +1028,9 @@ public sealed class BlocklistRepository : IDisposable
     /// additions ship with a release instead of only reaching new DBs.
     /// v4: the full curated list (blocklist-seed.txt, ~5,900 domains) is now the
     /// seed, unioned with the hardcoded curated set.
+    /// v5: first Bypass entries — well-known VPN, proxy and Tor sites.
     /// </summary>
-    internal const int SeedListVersion = 4;
+    internal const int SeedListVersion = 5;
 
     private void EnsureSeedCurrent(SqliteConnection conn)
     {
@@ -1166,6 +1167,7 @@ public sealed class BlocklistRepository : IDisposable
         int aiAdult = cats["AIAdult"];
         int sexChat = cats["SexChat"];
         int games = cats["Games"];
+        int bypass = cats["Bypass"];
 
         // ── Adult — free sites ────────────────────────────────────────────
         var adultDomains = new[]
@@ -1328,6 +1330,35 @@ public sealed class BlocklistRepository : IDisposable
         };
         foreach (var d in gamesDomains)
             yield return (d, games, false);
+
+        // ── Bypass — consumer VPNs, web proxies, Tor ──────────────────────
+        // Stops casual sign-up and download, not an installed client that dials
+        // raw IPs. Work tools (Cisco, OpenVPN, WireGuard, Tailscale) are left
+        // out on purpose. Each entry covers its subdomains.
+        // ponytail: hand-picked starter list; use a blocklist feed for full coverage.
+        var bypassDomains = new[]
+        {
+            // VPN services
+            "nordvpn.com", "expressvpn.com", "surfshark.com", "protonvpn.com",
+            "cyberghostvpn.com", "privateinternetaccess.com", "purevpn.com", "ipvanish.com",
+            "vyprvpn.com", "strongvpn.com", "hotspotshield.com", "tunnelbear.com",
+            "windscribe.com", "mullvad.net", "ivpn.net", "airvpn.org",
+            "torguard.net", "hide.me", "hidemyass.com", "hide.mn",
+            "speedify.com", "urban-vpn.com", "touchvpn.net", "betternet.co",
+            "hola.org", "browsec.com", "veepn.com", "planetvpn.com",
+            "freevpnplanet.com", "xvpn.io", "turbovpn.com", "vpnproxymaster.com",
+            "potatovpn.com", "letsvpn.world", "1clickvpn.net", "setupvpn.com",
+            "adguard-vpn.com", "privadovpn.com", "vpnbook.com", "vpngate.net",
+            "cloudflareclient.com",
+            // Tor and censorship-circumvention tools
+            "torproject.org", "psiphon.ca", "psiphon3.com", "getlantern.org",
+            "lantern.io", "hiddify.com", "ultrasurf.us",
+            // Web proxies
+            "croxyproxy.com", "proxysite.com", "kproxy.com", "4everproxy.com",
+            "filterbypass.me", "blockaway.net", "proxyium.com",
+        };
+        foreach (var d in bypassDomains)
+            yield return (d, bypass, false);
 
         // ── Grey tier (M6) — seeded into OFF-by-default policy categories ──────
         // These leaked only relative to the tester's broad list; they are

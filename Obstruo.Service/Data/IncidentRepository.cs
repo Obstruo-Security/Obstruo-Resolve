@@ -44,7 +44,7 @@ public sealed class IncidentRepository
     /// human-readable <c>incident_ref</c> is derived from the row id (INC-nnnn)
     /// in a follow-up update so it is stable and unique.
     /// </summary>
-    public long Create(
+    private static long Create(
         SqliteConnection conn, SqliteTransaction tx,
         DateTime openedAt, string severity, string title, string deviceName, string? mitre)
     {
@@ -85,6 +85,52 @@ public sealed class IncidentRepository
         }
 
         return id;
+    }
+
+    /// <summary>
+    /// Returns the incident already opened for the same title and device within
+    /// the last hour, or opens a new one. One page load is several DNS lookups,
+    /// and an installed VPN client retries non-stop — without this, each lookup
+    /// would open its own incident.
+    /// </summary>
+    public long OpenOrReuse(
+        SqliteConnection conn, SqliteTransaction tx,
+        DateTime openedAt, string severity, string title, string deviceName, string? mitre)
+    {
+        using (var find = conn.CreateCommand())
+        {
+            find.Transaction = tx;
+            find.CommandText = """
+                SELECT id FROM Incidents
+                WHERE  title = $title AND device_name = $device AND opened_at > $since
+                ORDER BY id DESC
+                LIMIT  1;
+                """;
+            find.Parameters.AddWithValue("$title", title);
+            find.Parameters.AddWithValue("$device", deviceName);
+            find.Parameters.AddWithValue("$since", openedAt.AddHours(-1).ToString("o"));
+            if (find.ExecuteScalar() is long existing)
+                return existing;
+        }
+
+        return Create(conn, tx, openedAt, severity, title, deviceName, mitre);
+    }
+
+    /// <summary>
+    /// Log retention for incidents: their titles contain the blocked domain, so
+    /// they must expire with the activity log. Call after old events are deleted;
+    /// an incident that a remaining event still links to is kept.
+    /// </summary>
+    internal static int DeleteExpired(SqliteConnection conn, DateTime cutoff)
+    {
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = """
+            DELETE FROM Incidents
+            WHERE  opened_at < $cutoff
+              AND  id NOT IN (SELECT incident_id FROM BlockedEvents WHERE incident_id IS NOT NULL);
+            """;
+        cmd.Parameters.AddWithValue("$cutoff", cutoff.ToString("o"));
+        return cmd.ExecuteNonQuery();
     }
 
     // ── Read ──────────────────────────────────────────────────────────────────

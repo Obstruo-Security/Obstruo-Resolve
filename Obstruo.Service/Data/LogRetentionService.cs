@@ -205,6 +205,9 @@ public sealed class LogRetentionService : IDisposable
 
         var deleted = cmd.ExecuteNonQuery();
         _logger.LogInformation("Deleted {Count} records from main DB", deleted);
+
+        var incidents = IncidentRepository.DeleteExpired(conn, cutoff);
+        _logger.LogInformation("Deleted {Count} expired incidents", incidents);
         return deleted;
     }
 

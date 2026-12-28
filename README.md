@@ -23,6 +23,27 @@ configuration, blocklist data, and history live in an encrypted local database.
 
 ---
 
+## 🖥️ Dashboard
+
+![Obstruo dashboard before activation: status bar along the top, protection summary on the left, live activity feed, bypass attempts and blocklist on the right, all counters at zero](readme-assets/dashboard.png)
+
+*Captured before protection was activated, so the counters read zero and the status
+shows "Unknown". They fill in once the service is running and starts blocking.*
+
+- **Top bar** — threat level, protection state, and service uptime, with buttons to
+  stop protection, open settings, or uninstall. Stopping, uninstalling, and saving
+  settings all require your PIN or password.
+- **Status strip** — whether the upstream DNS resolvers are responding, how many
+  blocklist rules are loaded, and which build you are running.
+- **Protection summary** — domains blocked today and this week, a breakdown by
+  category, an hourly activity chart, and the most-blocked domains of the day.
+- **Live activity feed** — each blocked domain as it happens, with its time and
+  category. Filter it by adult, chat, games, AI, bypass, or malware.
+- **Bypass attempts** — today's blocked lookups of sites in the bypass category,
+  such as VPNs and proxies (built in from **v1.0.5**; empty by default before that).
+- **Blocklist** — rule counts per category, and a PIN-protected button to add your
+  own domains. Built-in domains are always shown masked (`e*****e.com`).
+
 ## 🛡️ Features
 
 > Features marked **(v1.0.4)** are only in the [v1.0.4 pre-release](https://github.com/Obstruo-Security/Obstruo-Resolve/releases/tag/v1.0.4).

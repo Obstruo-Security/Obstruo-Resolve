@@ -8,6 +8,7 @@
 
 - **One incident per attempt, not per lookup.** Repeat lookups of the same site from the same device within an hour join the incident that is already open. An installed VPN client retries constantly and would otherwise open one every time.
 - **Incidents now expire with the activity log.** Their titles contain the blocked site, but log retention never deleted them.
+- **Removed dashboard tiles that measured nothing.** Both "Slipped through" tiles and "Trend analysis" were fixed text, so they showed "0" and "Clean" even with the service disconnected.
 
 ## ⚠️ Before upgrading
 

@@ -86,8 +86,8 @@ shows "Unknown". They fill in once the service is running and starts blocking.*
 
 **Visibility**
 - Live activity feed, block counts, per-category metrics, and uptime, all reported
-  by the running service. The "Slipped through" and "Trend analysis" tiles are
-  fixed text for now, not measurements.
+  by the running service. The "Slipped through" and "Trend analysis" tiles in
+  v1.0.4 and earlier are fixed text, not measurements; **v1.0.5** removes them.
 - Blocked VPN and proxy lookups are recorded as incidents **(v1.0.5)**. v1.0.4 can
   do this only with a feed that fills the bypass category.
 - Export the activity log to CSV or JSON **(v1.0.4)**.

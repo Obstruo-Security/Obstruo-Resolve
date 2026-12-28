@@ -7,7 +7,7 @@
         WindowStyle="None"
         ResizeMode="CanResize"
         WindowStartupLocation="CenterScreen"
-        MinWidth="1000" MinHeight="700"
+        MinWidth="1120" MinHeight="700"
         Width="1280" Height="860"
         Background="#01050C"
         Loaded="Window_Loaded">
@@ -97,7 +97,7 @@
                             CornerRadius="99" Padding="14,6,14,6" Margin="0,0,8,0">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <TextBlock Text="&#xEB97;" FontFamily="{StaticResource TablerIcons}" FontSize="13" Foreground="#4B46D1" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                            <TextBlock x:Name="UptimeText" Text="00:00:00" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#8890b8" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="UptimeText" Text="--:--:--" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#8890b8" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Border>
 
@@ -139,13 +139,13 @@
                     </Border>
 
                     <Button x:Name="BtnMinimize" Content="─" Width="40" Height="32" FontSize="12"
-                            Foreground="#6870a0" Background="Transparent" BorderThickness="0"
+                            Foreground="#7880a8" Background="Transparent" BorderThickness="0"
                             Cursor="Hand" Click="BtnMinimize_Click"/>
                     <Button x:Name="BtnMaximize" Content="☐" Width="40" Height="32" FontSize="12"
-                            Foreground="#6870a0" Background="Transparent" BorderThickness="0"
+                            Foreground="#7880a8" Background="Transparent" BorderThickness="0"
                             Cursor="Hand" Click="BtnMaximize_Click"/>
                     <Button x:Name="BtnClose" Content="✕" Width="40" Height="32" FontSize="12"
-                            Foreground="#6870a0" Background="Transparent" BorderThickness="0"
+                            Foreground="#7880a8" Background="Transparent" BorderThickness="0"
                             Cursor="Hand" Click="BtnClose_Click"/>
                 </StackPanel>
             </Grid>
@@ -179,25 +179,25 @@
 
                 <Border Grid.Column="0" BorderBrush="#0f1528" BorderThickness="0,0,0.5,0" Padding="20,12">
                     <StackPanel>
-                        <TextBlock Text="UPSTREAM DNS" FontFamily="Segoe UI" FontSize="9" FontWeight="Bold" Foreground="#3a4060" Margin="0,0,0,5"/>
+                        <TextBlock Text="UPSTREAM DNS" FontFamily="Segoe UI" FontSize="9" FontWeight="Bold" Foreground="#7880a8" Margin="0,0,0,5"/>
                         <TextBlock x:Name="DnsHealthText" Text="Waiting for service..." FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#8890b8" TextWrapping="Wrap"/>
-                        <TextBlock x:Name="DnsHealthSub" Text="Health of the resolvers Obstruo forwards to" FontFamily="Segoe UI" FontSize="10" FontWeight="SemiBold" Foreground="#3a4060" Margin="0,5,0,0"/>
+                        <TextBlock x:Name="DnsHealthSub" Text="Health of the resolvers Obstruo forwards to" FontFamily="Segoe UI" FontSize="10" FontWeight="SemiBold" Foreground="#7880a8" Margin="0,5,0,0"/>
                     </StackPanel>
                 </Border>
 
                 <Border Grid.Column="1" BorderBrush="#0f1528" BorderThickness="0,0,0.5,0" Padding="20,12">
                     <StackPanel>
-                        <TextBlock Text="BLOCKLIST STATUS" FontFamily="Segoe UI" FontSize="9" FontWeight="Bold" Foreground="#3a4060" Margin="0,0,0,5"/>
+                        <TextBlock Text="BLOCKLIST STATUS" FontFamily="Segoe UI" FontSize="9" FontWeight="Bold" Foreground="#7880a8" Margin="0,0,0,5"/>
                         <TextBlock x:Name="BlocklistStatusText" Text="Waiting for service..." FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#8890b8" TextWrapping="Wrap"/>
-                        <TextBlock x:Name="TileRulesText" Text="Loading rule count..." FontFamily="Segoe UI" FontSize="10" FontWeight="SemiBold" Foreground="#6870a0" Margin="0,5,0,0"/>
+                        <TextBlock x:Name="TileRulesText" Text="Loading rule count..." FontFamily="Segoe UI" FontSize="10" FontWeight="SemiBold" Foreground="#7880a8" Margin="0,5,0,0"/>
                     </StackPanel>
                 </Border>
 
                 <Border Grid.Column="2" Padding="20,12">
                     <StackPanel>
-                        <TextBlock Text="BUILD" FontFamily="Segoe UI" FontSize="9" FontWeight="Bold" Foreground="#3a4060" Margin="0,0,0,5"/>
+                        <TextBlock Text="BUILD" FontFamily="Segoe UI" FontSize="9" FontWeight="Bold" Foreground="#7880a8" Margin="0,0,0,5"/>
                         <TextBlock x:Name="BuildVersionText" Text="—" FontFamily="Cascadia Code" FontSize="12" FontWeight="Bold" Foreground="#8890b8" TextWrapping="Wrap"/>
-                        <TextBlock Text="Version + commit this dashboard was built from" FontFamily="Segoe UI" FontSize="10" FontWeight="SemiBold" Foreground="#3a4060" Margin="0,5,0,0"/>
+                        <TextBlock Text="Version + commit this dashboard was built from" FontFamily="Segoe UI" FontSize="10" FontWeight="SemiBold" Foreground="#7880a8" Margin="0,5,0,0"/>
                     </StackPanel>
                 </Border>
             </Grid>
@@ -217,7 +217,7 @@
                            FontFamily="Segoe UI" FontSize="12" FontWeight="SemiBold"
                            TextWrapping="Wrap" VerticalAlignment="Center"/>
                 <Button Grid.Column="1" Content="✕" FontSize="12" Width="28" Height="24"
-                        Foreground="#6870a0" Background="Transparent" BorderThickness="0"
+                        Foreground="#7880a8" Background="Transparent" BorderThickness="0"
                         Cursor="Hand" VerticalAlignment="Center" Margin="12,0,0,0"
                         Click="DismissAlert_Click"/>
             </Grid>
@@ -279,8 +279,8 @@
                                 <Border Background="#040c18" BorderBrush="#1e2540" BorderThickness="1" CornerRadius="10" Padding="0,18,0,16" Margin="0,0,0,14">
                                     <StackPanel HorizontalAlignment="Center">
                                         <TextBlock x:Name="TotalBlocksText" Text="0" FontFamily="Segoe UI" FontSize="54" FontWeight="Bold" Foreground="#D4AA7C" HorizontalAlignment="Center"/>
-                                        <TextBlock Text="THREATS BLOCKED TODAY" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#8890b8" HorizontalAlignment="Center" Margin="0,6,0,0"/>
-                                        <TextBlock Text="Fail-closed — nothing slips through" FontFamily="Segoe UI" FontSize="11" FontWeight="SemiBold" Foreground="#3a4060" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                        <TextBlock Text="BLOCKED TODAY" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#8890b8" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                                        <TextBlock Text="Blocked lookups since midnight" FontFamily="Segoe UI" FontSize="11" FontWeight="SemiBold" Foreground="#7880a8" HorizontalAlignment="Center" Margin="0,4,0,0"/>
                                     </StackPanel>
                                 </Border>
 
@@ -309,11 +309,11 @@
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="82"/>
                                             <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="32"/>
+                                            <ColumnDefinition Width="60"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Grid.Column="0" Text="Adult" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#c0c8e8" VerticalAlignment="Center"/>
                                         <Border Grid.Column="1" Height="4" Background="#0d1120" CornerRadius="2" VerticalAlignment="Center">
-                                            <Border x:Name="BarFillAdult" HorizontalAlignment="Left" Width="0" Height="4" Background="#4B46D1" CornerRadius="2"/>
+                                            <Border x:Name="BarFillAdult" Height="4" Background="#4B46D1" CornerRadius="2"/>
                                         </Border>
                                         <TextBlock x:Name="CatCountAdult" Grid.Column="2" Text="0" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#c0c8e8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
@@ -321,11 +321,11 @@
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="82"/>
                                             <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="32"/>
+                                            <ColumnDefinition Width="60"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Grid.Column="0" Text="Malware" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#c0c8e8" VerticalAlignment="Center"/>
                                         <Border Grid.Column="1" Height="4" Background="#0d1120" CornerRadius="2" VerticalAlignment="Center">
-                                            <Border x:Name="BarFillMalware" HorizontalAlignment="Left" Width="0" Height="4" Background="#4B46D1" CornerRadius="2"/>
+                                            <Border x:Name="BarFillMalware" Height="4" Background="#4B46D1" CornerRadius="2"/>
                                         </Border>
                                         <TextBlock x:Name="CatCountMalware" Grid.Column="2" Text="0" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#c0c8e8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
@@ -333,11 +333,11 @@
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="82"/>
                                             <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="32"/>
+                                            <ColumnDefinition Width="60"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Grid.Column="0" Text="Bypass" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#c0c8e8" VerticalAlignment="Center"/>
                                         <Border Grid.Column="1" Height="4" Background="#0d1120" CornerRadius="2" VerticalAlignment="Center">
-                                            <Border x:Name="BarFillBypass" HorizontalAlignment="Left" Width="0" Height="4" Background="#4B46D1" CornerRadius="2"/>
+                                            <Border x:Name="BarFillBypass" Height="4" Background="#4B46D1" CornerRadius="2"/>
                                         </Border>
                                         <TextBlock x:Name="CatCountBypass" Grid.Column="2" Text="0" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#c0c8e8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
@@ -345,25 +345,37 @@
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="82"/>
                                             <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="32"/>
+                                            <ColumnDefinition Width="60"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Grid.Column="0" Text="Chat" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#c0c8e8" VerticalAlignment="Center"/>
                                         <Border Grid.Column="1" Height="4" Background="#0d1120" CornerRadius="2" VerticalAlignment="Center">
-                                            <Border x:Name="BarFillChat" HorizontalAlignment="Left" Width="0" Height="4" Background="#4B46D1" CornerRadius="2"/>
+                                            <Border x:Name="BarFillChat" Height="4" Background="#4B46D1" CornerRadius="2"/>
                                         </Border>
                                         <TextBlock x:Name="CatCountChat" Grid.Column="2" Text="0" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#c0c8e8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </Grid>
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="82"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="60"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="Games" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#c0c8e8" VerticalAlignment="Center"/>
+                                        <Border Grid.Column="1" Height="4" Background="#0d1120" CornerRadius="2" VerticalAlignment="Center">
+                                            <Border x:Name="BarFillGames" Height="4" Background="#4B46D1" CornerRadius="2"/>
+                                        </Border>
+                                        <TextBlock x:Name="CatCountGames" Grid.Column="2" Text="0" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#c0c8e8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="82"/>
                                             <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="32"/>
+                                            <ColumnDefinition Width="60"/>
                                         </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="Games" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#c0c8e8" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="0" Text="Custom" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#c0c8e8" VerticalAlignment="Center"/>
                                         <Border Grid.Column="1" Height="4" Background="#0d1120" CornerRadius="2" VerticalAlignment="Center">
-                                            <Border x:Name="BarFillGames" HorizontalAlignment="Left" Width="0" Height="4" Background="#4B46D1" CornerRadius="2"/>
+                                            <Border x:Name="BarFillCustom" Height="4" Background="#4B46D1" CornerRadius="2"/>
                                         </Border>
-                                        <TextBlock x:Name="CatCountGames" Grid.Column="2" Text="0" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#c0c8e8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="CatCountCustom" Grid.Column="2" Text="0" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#c0c8e8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
                                 </StackPanel>
 
@@ -372,9 +384,9 @@
                                     <Grid>
                                         <ui:HourlyChartVisual x:Name="HourlyChart"/>
                                         <TextBlock x:Name="ChartEmptyText"
-                                                   Text="Stats will build up as you browse"
+                                                   Text="Hourly activity appears once something is blocked"
                                                    FontFamily="Segoe UI" FontSize="11" FontWeight="SemiBold"
-                                                   Foreground="#3a4060"
+                                                   Foreground="#7880a8"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Grid>
                                 </Border>
@@ -385,7 +397,7 @@
                                         <TextBlock x:Name="HealthIcon" Text="&#xEA6C;" FontFamily="{StaticResource TablerIcons}" FontSize="16" Foreground="#8890b8" Margin="0,0,10,0" VerticalAlignment="Center"/>
                                         <StackPanel>
                                             <TextBlock x:Name="HealthText" Text="Waiting for service..." FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#8890b8"/>
-                                            <TextBlock x:Name="HealthRulesText" Text="Loading rule count..." FontFamily="Segoe UI" FontSize="11" FontWeight="SemiBold" Foreground="#6870a0" Margin="0,2,0,0"/>
+                                            <TextBlock x:Name="HealthRulesText" Text="Loading rule count..." FontFamily="Segoe UI" FontSize="11" FontWeight="SemiBold" Foreground="#7880a8" Margin="0,2,0,0"/>
                                         </StackPanel>
                                     </StackPanel>
                                 </Border>
@@ -403,7 +415,7 @@
                                 <Border x:Name="TopDomainsEmpty" Background="#050B15" BorderBrush="#1B1F2C" BorderThickness="1" CornerRadius="7" Padding="12,16">
                                     <TextBlock Text="No blocked domains recorded yet."
                                                FontFamily="Segoe UI" FontSize="12" FontWeight="SemiBold"
-                                               Foreground="#3a4060" HorizontalAlignment="Center"/>
+                                               Foreground="#7880a8" HorizontalAlignment="Center"/>
                                 </Border>
                                 <ItemsControl x:Name="TopDomainsList" Visibility="Collapsed">
                                     <ItemsControl.ItemTemplate>
@@ -416,7 +428,7 @@
                                                         <ColumnDefinition Width="Auto"/>
                                                         <ColumnDefinition Width="Auto"/>
                                                     </Grid.ColumnDefinitions>
-                                                    <TextBlock Grid.Column="0" Text="{Binding Rank}" FontFamily="Cascadia Code" FontSize="11" FontWeight="Bold" Foreground="#3a4060" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="0" Text="{Binding Rank}" FontFamily="Cascadia Code" FontSize="11" FontWeight="Bold" Foreground="#7880a8" VerticalAlignment="Center"/>
                                                     <TextBlock Grid.Column="1" Text="{Binding Domain}" FontFamily="Cascadia Code" FontSize="12" FontWeight="Bold" Foreground="#d8dcf0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                                                     <Border Grid.Column="2" Background="{Binding CategoryBadgeBg}" CornerRadius="4" Padding="8,3" Margin="8,0,10,0" VerticalAlignment="Center">
                                                         <TextBlock Text="{Binding CategoryLabel}" FontFamily="Segoe UI" FontSize="10" FontWeight="Bold" Foreground="{Binding CategoryTextBrush}"/>
@@ -450,28 +462,28 @@
                                         <StackPanel Orientation="Horizontal">
                                             <Ellipse x:Name="SafeSearchGoogleDot" Width="8" Height="8" Fill="#2a2e42" Margin="0,0,10,0" VerticalAlignment="Center"/>
                                             <TextBlock Text="Google" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#d0d4e8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                            <TextBlock x:Name="SafeSearchGoogleStatus" Text="Not active" FontFamily="Segoe UI" FontSize="11" FontWeight="Bold" Foreground="#3a4060" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="SafeSearchGoogleStatus" Text="Unknown" FontFamily="Segoe UI" FontSize="11" FontWeight="Bold" Foreground="#7880a8" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </Border>
                                     <Border Grid.Row="0" Grid.Column="1" Background="#050B15" BorderBrush="#1B1F2C" BorderThickness="1" CornerRadius="8" Padding="13,11" Margin="4,0,0,8">
                                         <StackPanel Orientation="Horizontal">
                                             <Ellipse x:Name="SafeSearchYouTubeDot" Width="8" Height="8" Fill="#2a2e42" Margin="0,0,10,0" VerticalAlignment="Center"/>
                                             <TextBlock Text="YouTube" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#d0d4e8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                            <TextBlock x:Name="SafeSearchYouTubeStatus" Text="Not active" FontFamily="Segoe UI" FontSize="11" FontWeight="Bold" Foreground="#3a4060" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="SafeSearchYouTubeStatus" Text="Unknown" FontFamily="Segoe UI" FontSize="11" FontWeight="Bold" Foreground="#7880a8" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </Border>
                                     <Border Grid.Row="1" Grid.Column="0" Background="#050B15" BorderBrush="#1B1F2C" BorderThickness="1" CornerRadius="8" Padding="13,11" Margin="0,0,4,0">
                                         <StackPanel Orientation="Horizontal">
                                             <Ellipse x:Name="SafeSearchBingDot" Width="8" Height="8" Fill="#2a2e42" Margin="0,0,10,0" VerticalAlignment="Center"/>
                                             <TextBlock Text="Bing" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#d0d4e8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                            <TextBlock x:Name="SafeSearchBingStatus" Text="Not active" FontFamily="Segoe UI" FontSize="11" FontWeight="Bold" Foreground="#3a4060" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="SafeSearchBingStatus" Text="Unknown" FontFamily="Segoe UI" FontSize="11" FontWeight="Bold" Foreground="#7880a8" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </Border>
                                     <Border Grid.Row="1" Grid.Column="1" Background="#050B15" BorderBrush="#1B1F2C" BorderThickness="1" CornerRadius="8" Padding="13,11" Margin="4,0,0,0">
                                         <StackPanel Orientation="Horizontal">
                                             <Ellipse Width="8" Height="8" Fill="#2a2e42" Margin="0,0,10,0" VerticalAlignment="Center"/>
                                             <TextBlock Text="DuckDuckGo" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#d0d4e8" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                            <TextBlock Text="Not supported" FontFamily="Segoe UI" FontSize="11" FontWeight="Bold" Foreground="#3a4060" VerticalAlignment="Center"/>
+                                            <TextBlock Text="Not supported" FontFamily="Segoe UI" FontSize="11" FontWeight="Bold" Foreground="#7880a8" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </Border>
                                 </Grid>
@@ -490,7 +502,7 @@
                                                      TextChanged="WhitelistInput_TextChanged"/>
                                             <TextBlock x:Name="WhitelistInputHint" Text="Add domain to whitelist..."
                                                        FontFamily="Cascadia Code" FontSize="12" FontWeight="SemiBold"
-                                                       Foreground="#3a4060" Margin="12,0,0,0" VerticalAlignment="Center"
+                                                       Foreground="#7880a8" Margin="12,0,0,0" VerticalAlignment="Center"
                                                        IsHitTestVisible="False"/>
                                         </Grid>
                                     </Border>
@@ -529,30 +541,23 @@
                                 <Border BorderBrush="#0a0f1a" BorderThickness="0,0,0,0.5" Padding="8,7">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="58"/>
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
-                                        <StackPanel Grid.Column="0" Orientation="Horizontal">
-                                            <TextBlock Text="TIME" FontFamily="Segoe UI" FontSize="9" FontWeight="Bold" Foreground="#3a4060" Margin="0,0,12,0" VerticalAlignment="Center"/>
-                                            <TextBlock Text="DOMAIN" FontFamily="Segoe UI" FontSize="9" FontWeight="Bold" Foreground="#3a4060" Margin="0,0,12,0" VerticalAlignment="Center"/>
-                                            <TextBlock Text="CATEGORY" FontFamily="Segoe UI" FontSize="9" FontWeight="Bold" Foreground="#3a4060" VerticalAlignment="Center"/>
-                                        </StackPanel>
-                                        <Border Grid.Column="1" Background="#06041a" BorderBrush="#3F2D9B" BorderThickness="1" CornerRadius="99" Padding="8,3" Cursor="Hand">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="&#xEA7F;" FontFamily="{StaticResource TablerIcons}" FontSize="11" Foreground="#b0a8ff" Margin="0,0,5,0" VerticalAlignment="Center"/>
-                                                <TextBlock Text="Auto-scroll" FontFamily="Segoe UI" FontSize="10" FontWeight="Bold" Foreground="#b0a8ff" VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                        </Border>
+                                        <TextBlock Grid.Column="0" Text="TIME" FontFamily="Segoe UI" FontSize="9" FontWeight="Bold" Foreground="#7880a8"/>
+                                        <TextBlock Grid.Column="1" Text="DOMAIN" FontFamily="Segoe UI" FontSize="9" FontWeight="Bold" Foreground="#7880a8" Margin="8,0,0,0"/>
+                                        <TextBlock Grid.Column="2" Text="CATEGORY" FontFamily="Segoe UI" FontSize="9" FontWeight="Bold" Foreground="#7880a8"/>
                                     </Grid>
                                 </Border>
 
                                 <!-- Empty state — replaces demo rows -->
                                 <Border x:Name="EmptyState" Padding="8,28" Visibility="Visible">
                                     <StackPanel HorizontalAlignment="Center">
-                                        <TextBlock Text="&#xEA6D;" FontFamily="{StaticResource TablerIcons}" FontSize="22" Foreground="#3a4060" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                                        <TextBlock Text="&#xEA6D;" FontFamily="{StaticResource TablerIcons}" FontSize="22" Foreground="#7880a8" HorizontalAlignment="Center" Margin="0,0,0,8"/>
                                         <TextBlock x:Name="EmptyStateText" Text="Waiting for service..."
                                                    FontFamily="Segoe UI" FontSize="12" FontWeight="SemiBold"
-                                                   Foreground="#5a6288" TextWrapping="Wrap" TextAlignment="Center"
+                                                   Foreground="#7880a8" TextWrapping="Wrap" TextAlignment="Center"
                                                    MaxWidth="360"/>
                                     </StackPanel>
                                 </Border>
@@ -612,11 +617,11 @@
                                                 </Grid.ColumnDefinitions>
                                                 <StackPanel Grid.Column="0">
                                                     <TextBlock Text="{Binding Time}" FontFamily="Cascadia Code" FontSize="10" FontWeight="SemiBold" Foreground="#7880a8"/>
-                                                    <TextBlock Text="{Binding RelativeTime}" FontFamily="Segoe UI" FontSize="10" FontWeight="SemiBold" Foreground="#3a4060" Margin="0,3,0,0"/>
+                                                    <TextBlock Text="{Binding RelativeTime}" FontFamily="Segoe UI" FontSize="10" FontWeight="SemiBold" Foreground="#7880a8" Margin="0,3,0,0"/>
                                                 </StackPanel>
                                                 <StackPanel Grid.Column="1" Margin="8,0,0,0">
                                                     <TextBlock Text="{Binding Domain}" FontFamily="Cascadia Code" FontSize="12" FontWeight="Bold" Foreground="#d8dcf0"/>
-                                                    <TextBlock Text="{Binding DeviceName}" FontFamily="Segoe UI" FontSize="10" FontWeight="SemiBold" Foreground="#4a5070" Margin="0,3,0,0"/>
+                                                    <TextBlock Text="{Binding DeviceName}" FontFamily="Segoe UI" FontSize="10" FontWeight="SemiBold" Foreground="#7880a8" Margin="0,3,0,0"/>
                                                 </StackPanel>
                                                 <StackPanel Grid.Column="2" HorizontalAlignment="Right">
                                                     <Border Background="{Binding CategoryBadgeBg}" CornerRadius="4" Padding="8,3" Margin="0,0,0,4">
@@ -664,6 +669,9 @@
                                         <Border x:Name="FilterTagMalware" Tag="Malware" Background="#050B15" BorderBrush="#1B1F2C" BorderThickness="1" CornerRadius="99" Padding="12,5" Margin="0,0,5,5" Cursor="Hand" MouseLeftButtonDown="FilterTag_Click">
                                             <TextBlock x:Name="FilterTagMalwareText" Text="Malware" FontFamily="Segoe UI" FontSize="11" FontWeight="Bold" Foreground="#7880a8"/>
                                         </Border>
+                                        <Border x:Name="FilterTagCustom" Tag="Custom" Background="#050B15" BorderBrush="#1B1F2C" BorderThickness="1" CornerRadius="99" Padding="12,5" Margin="0,0,5,5" Cursor="Hand" MouseLeftButtonDown="FilterTag_Click">
+                                            <TextBlock x:Name="FilterTagCustomText" Text="Custom" FontFamily="Segoe UI" FontSize="11" FontWeight="Bold" Foreground="#7880a8"/>
+                                        </Border>
                                     </WrapPanel>
                                 </Border>
 
@@ -677,28 +685,16 @@
                                     <TextBlock Text="&#xEA06;" FontFamily="{StaticResource TablerIcons}" FontSize="13" Foreground="#6A5CFF" Margin="0,0,6,0" VerticalAlignment="Center"/>
                                     <TextBlock Text="BYPASS ATTEMPTS" FontFamily="Segoe UI" FontSize="11" FontWeight="Bold" Foreground="#8890b8" VerticalAlignment="Center"/>
                                 </StackPanel>
-                                <Grid Margin="0,0,0,14">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <Border Grid.Column="0" Background="#050B15" BorderBrush="#1B1F2C" BorderThickness="1" CornerRadius="8" Padding="12,13,12,11" Margin="0,0,4,0">
-                                        <StackPanel HorizontalAlignment="Center">
-                                            <TextBlock x:Name="BypassAttemptsText" Text="0" FontFamily="Segoe UI" FontSize="24" FontWeight="Bold" Foreground="#D4AA7C" HorizontalAlignment="Center"/>
-                                            <TextBlock Text="Attempts today" FontFamily="Segoe UI" FontSize="11" FontWeight="SemiBold" Foreground="#8890b8" HorizontalAlignment="Center" Margin="0,5,0,0"/>
-                                        </StackPanel>
-                                    </Border>
-                                    <Border Grid.Column="1" Background="#050B15" BorderBrush="#1B1F2C" BorderThickness="1" CornerRadius="8" Padding="12,13,12,11" Margin="4,0,0,0">
-                                        <StackPanel HorizontalAlignment="Center">
-                                            <TextBlock x:Name="BypassBlockedText" Text="0" FontFamily="Segoe UI" FontSize="24" FontWeight="Bold" Foreground="#60c888" HorizontalAlignment="Center"/>
-                                            <TextBlock Text="Blocked" FontFamily="Segoe UI" FontSize="11" FontWeight="SemiBold" Foreground="#8890b8" HorizontalAlignment="Center" Margin="0,5,0,0"/>
-                                        </StackPanel>
-                                    </Border>
-                                </Grid>
-                                <Border Background="#050B15" BorderBrush="#1B1F2C" BorderThickness="1" CornerRadius="7" Padding="12,16">
-                                    <TextBlock Text="No bypass attempts detected yet."
+                                <Border Background="#050B15" BorderBrush="#1B1F2C" BorderThickness="1" CornerRadius="8" Padding="12,13,12,11">
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <TextBlock x:Name="BypassAttemptsText" Text="0" FontFamily="Segoe UI" FontSize="24" FontWeight="Bold" Foreground="#D4AA7C" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="Attempts blocked today" FontFamily="Segoe UI" FontSize="11" FontWeight="SemiBold" Foreground="#8890b8" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border x:Name="BypassEmpty" Background="#050B15" BorderBrush="#1B1F2C" BorderThickness="1" CornerRadius="7" Padding="12,16" Margin="0,14,0,0">
+                                    <TextBlock Text="No bypass attempts detected today."
                                                FontFamily="Segoe UI" FontSize="12" FontWeight="SemiBold"
-                                               Foreground="#3a4060" HorizontalAlignment="Center"/>
+                                               Foreground="#7880a8" HorizontalAlignment="Center"/>
                                 </Border>
                             </StackPanel>
                         </Border>
@@ -711,8 +707,12 @@
                                         <TextBlock Text="&#xEA26;" FontFamily="{StaticResource TablerIcons}" FontSize="13" Foreground="#6A5CFF" Margin="0,0,6,0" VerticalAlignment="Center"/>
                                         <TextBlock Text="BLOCKLIST" FontFamily="Segoe UI" FontSize="11" FontWeight="Bold" Foreground="#8890b8" VerticalAlignment="Center"/>
                                     </StackPanel>
-                                    <TextBlock Text="Add (PIN)" FontFamily="Segoe UI" FontSize="11" FontWeight="SemiBold" Foreground="#8880ff" HorizontalAlignment="Right" VerticalAlignment="Center" Cursor="Hand"
-                                               MouseLeftButtonUp="BlocklistAdd_Click"/>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                        <TextBlock Text="Add (PIN)" FontFamily="Segoe UI" FontSize="11" FontWeight="SemiBold" Foreground="#8880ff" Cursor="Hand"
+                                                   MouseLeftButtonUp="BlocklistAdd_Click"/>
+                                        <TextBlock Text="Remove (PIN)" FontFamily="Segoe UI" FontSize="11" FontWeight="SemiBold" Foreground="#8880ff" Cursor="Hand" Margin="16,0,0,0"
+                                                   MouseLeftButtonUp="BlocklistRemove_Click"/>
+                                    </StackPanel>
                                 </Grid>
                                 <ItemsControl x:Name="CategoryChips" Margin="0,0,0,12">
                                     <ItemsControl.ItemsPanel>
@@ -730,9 +730,9 @@
                                 </ItemsControl>
                                 <Border Background="#050B15" BorderBrush="#1B1F2C" BorderThickness="1" CornerRadius="5" Padding="12,10">
                                     <TextBlock x:Name="BlocklistFooterText"
-                                               Text="Rule counts load from the service · domains masked by design"
+                                               Text="Rule counts load from the service · built-in domains are masked"
                                                FontFamily="Segoe UI" FontSize="11" FontWeight="SemiBold"
-                                               Foreground="#5a6288" HorizontalAlignment="Center"/>
+                                               Foreground="#7880a8" HorizontalAlignment="Center"/>
                                 </Border>
                             </StackPanel>
                         </Border>
@@ -780,18 +780,18 @@
                                            FontFamily="Cascadia Code"
                                            FontSize="10" FontWeight="SemiBold"
                                            Foreground="#7880a8"/>
-                                <TextBlock Text=" · " FontFamily="Segoe UI" FontSize="10" Foreground="#3a4060"/>
+                                <TextBlock Text=" · " FontFamily="Segoe UI" FontSize="10" Foreground="#7880a8"/>
                                 <TextBlock x:Name="ModalRelativeTime"
                                            FontFamily="Segoe UI"
                                            FontSize="10" FontWeight="SemiBold"
-                                           Foreground="#3a4060"/>
+                                           Foreground="#7880a8"/>
                             </StackPanel>
                         </StackPanel>
                         <Button HorizontalAlignment="Right"
                                 VerticalAlignment="Top"
                                 Content="✕"
                                 FontSize="13"
-                                Foreground="#6870a0"
+                                Foreground="#7880a8"
                                 Background="Transparent"
                                 BorderThickness="0"
                                 Cursor="Hand"
@@ -823,31 +823,22 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
 
                         <TextBlock Grid.Row="0" Grid.Column="0" Text="DEVICE"
                                    FontFamily="Segoe UI" FontSize="9" FontWeight="Bold"
-                                   Foreground="#3a4060" VerticalAlignment="Center" Margin="0,0,0,12"/>
+                                   Foreground="#7880a8" VerticalAlignment="Center" Margin="0,0,0,12"/>
                         <TextBlock x:Name="ModalDevice"
                                    Grid.Row="0" Grid.Column="1"
                                    FontFamily="Segoe UI" FontSize="12" FontWeight="SemiBold"
                                    Foreground="#c0c8e8" VerticalAlignment="Center" Margin="0,0,0,12"/>
 
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="SOURCE"
-                                   FontFamily="Segoe UI" FontSize="9" FontWeight="Bold"
-                                   Foreground="#3a4060" VerticalAlignment="Center" Margin="0,0,0,12"/>
-                        <TextBlock x:Name="ModalSource"
-                                   Grid.Row="1" Grid.Column="1"
-                                   FontFamily="Cascadia Code" FontSize="11" FontWeight="SemiBold"
-                                   Foreground="#8880ff" VerticalAlignment="Center" Margin="0,0,0,12"/>
-
                         <TextBlock x:Name="ModalMitreLabel"
-                                   Grid.Row="2" Grid.Column="0" Text="MITRE"
+                                   Grid.Row="1" Grid.Column="0" Text="MITRE"
                                    FontFamily="Segoe UI" FontSize="9" FontWeight="Bold"
-                                   Foreground="#3a4060" VerticalAlignment="Center" Margin="0,0,0,12"/>
+                                   Foreground="#7880a8" VerticalAlignment="Center" Margin="0,0,0,12"/>
                         <Border x:Name="ModalMitreBadge"
-                                Grid.Row="2" Grid.Column="1"
+                                Grid.Row="1" Grid.Column="1"
                                 Background="#0a0620" BorderBrush="#2a1860" BorderThickness="1"
                                 CornerRadius="3" Padding="6,2"
                                 HorizontalAlignment="Left"
@@ -857,11 +848,11 @@
                                        Foreground="#9870e0"/>
                         </Border>
 
-                        <TextBlock Grid.Row="3" Grid.Column="0" Text="BLOCKED BY"
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="BLOCKED BY"
                                    FontFamily="Segoe UI" FontSize="9" FontWeight="Bold"
-                                   Foreground="#3a4060" VerticalAlignment="Center"/>
+                                   Foreground="#7880a8" VerticalAlignment="Center"/>
                         <TextBlock x:Name="ModalBlockedBy"
-                                   Grid.Row="3" Grid.Column="1"
+                                   Grid.Row="2" Grid.Column="1"
                                    FontFamily="Segoe UI" FontSize="12" FontWeight="SemiBold"
                                    Foreground="#60c888" VerticalAlignment="Center"/>
                     </Grid>
@@ -869,29 +860,18 @@
                     <!-- Divider -->
                     <Border Height="0.5" Background="#1B1F2C" Margin="0,0,0,16"/>
 
-                    <!-- Actions -->
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <Border Grid.Column="0"
-                                Background="#06041a" BorderBrush="#3F2D9B" BorderThickness="1"
-                                CornerRadius="7" Padding="0,10" Margin="0,0,6,0" Cursor="Hand"
-                                MouseLeftButtonDown="ModalAction_Click">
-                            <TextBlock Text="Mark Reviewed"
-                                       FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
-                                       Foreground="#b0a8ff" HorizontalAlignment="Center"/>
-                        </Border>
-                        <Border Grid.Column="1"
-                                Background="#050e08" BorderBrush="#1a4028" BorderThickness="1"
-                                CornerRadius="7" Padding="0,10" Margin="6,0,0,0" Cursor="Hand"
-                                MouseLeftButtonDown="ModalWhitelist_Click">
-                            <TextBlock Text="Add to Whitelist (PIN)"
-                                       FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
-                                       Foreground="#60c888" HorizontalAlignment="Center"/>
-                        </Border>
-                    </Grid>
+                    <!-- Action: only blocks the user added can be undone one at a time -->
+                    <Border x:Name="ModalRemoveBtn"
+                            Background="#050e08" BorderBrush="#1a4028" BorderThickness="1"
+                            CornerRadius="7" Padding="0,10" Cursor="Hand"
+                            MouseLeftButtonDown="ModalRemove_Click">
+                        <TextBlock Text="Remove Block (PIN)"
+                                   FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
+                                   Foreground="#60c888" HorizontalAlignment="Center"/>
+                    </Border>
+                    <TextBlock x:Name="ModalBlocklistNote"
+                               Text="Blocklist entries can't be allowed one at a time. To allow this site, turn its category off in Settings."
+                               FontFamily="Segoe UI" FontSize="11" Foreground="#8890b8" TextWrapping="Wrap"/>
 
                 </StackPanel>
             </Border>

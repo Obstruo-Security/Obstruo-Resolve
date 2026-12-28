@@ -208,7 +208,7 @@
                                    FontSize="13"
                                    Margin="0,0,0,10"/>
                         <StackPanel Margin="0,0,0,24">
-                            <TextBlock Text="  ·  A PIN (4–8 digits)"
+                            <TextBlock Text="  ·  A PIN (6–8 digits)"
                                        Foreground="#8B8BA7" FontSize="13" Margin="0,0,0,4"/>
                             <TextBlock Text="  ·  A password (required backup)"
                                        Foreground="#8B8BA7" FontSize="13" Margin="0,0,0,4"/>
@@ -229,7 +229,7 @@
                                 <TextBlock TextWrapping="Wrap"
                                            Foreground="#F59E0B"
                                            FontSize="12">
-                                    Your recovery code will be shown <Bold>once</Bold> and never again. If you lose it and forget your PIN and password, the only option is a clean reinstall. Save it somewhere safe before continuing.
+                                    Your recovery code will be shown <Bold>once</Bold> and never again. If you lose it and forget your PIN and password, an administrator has to remove Obstruo by hand. Save it somewhere safe before continuing.
                                 </TextBlock>
                             </StackPanel>
                         </Border>
@@ -241,7 +241,7 @@
                                    Foreground="#F8F8FF"
                                    FontSize="22" FontWeight="Bold"
                                    Margin="0,0,0,8"/>
-                        <TextBlock Text="4 to 8 digits. Used to unlock the dashboard and authorize all sensitive actions."
+                        <TextBlock Text="6 to 8 digits. Used to unlock the dashboard and authorize all sensitive actions."
                                    Foreground="#8B8BA7"
                                    FontSize="13"
                                    TextWrapping="Wrap"
@@ -425,7 +425,7 @@
                                    FontSize="22" FontWeight="Bold"
                                    HorizontalAlignment="Center"
                                    Margin="0,0,0,10"/>
-                        <TextBlock Text="Obstruo Security is active and your credentials are configured. You can change them later from Settings."
+                        <TextBlock Text="Your PIN, password and recovery code are saved. To change them later, choose &quot;Forgot? Use recovery code&quot; on the sign-in screen and run setup again."
                                    Foreground="#8B8BA7"
                                    FontSize="13"
                                    TextWrapping="Wrap"

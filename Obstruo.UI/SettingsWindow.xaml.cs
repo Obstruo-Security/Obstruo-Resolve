@@ -44,7 +44,7 @@ public partial class SettingsWindow : Window
             if (!response.Success || string.IsNullOrEmpty(response.Data))
             {
                 ShowError(response.Error ?? "Could not load settings from the service.");
-                SetBusy(true); // keep inputs disabled — nothing to edit
+                SetInputsEnabled(false); // nothing to edit — but Close must still work
                 return;
             }
 
@@ -52,7 +52,7 @@ public partial class SettingsWindow : Window
             if (snapshot is null)
             {
                 ShowError("The service returned settings in an unexpected format.");
-                SetBusy(true);
+                SetInputsEnabled(false);
                 return;
             }
 
@@ -61,7 +61,7 @@ public partial class SettingsWindow : Window
         catch (Exception ex) when (ex is InvalidOperationException or TimeoutException or IOException)
         {
             ShowError("Cannot reach the Obstruo service. It may be stopped.");
-            SetBusy(true);
+            SetInputsEnabled(false);
         }
     }
 
@@ -75,9 +75,6 @@ public partial class SettingsWindow : Window
         CooldownBox.Text   = Get(c, "emergency_disable_cooldown_minutes", "60");
         MetricsBox.Text    = Get(c, "metrics_refresh_seconds", "30");
         BlocklistUrlBox.Text = Get(c, "blocklist_url", "");
-
-        var theme = Get(c, "ui_theme", "dark");
-        ThemeCombo.SelectedIndex = string.Equals(theme, "light", StringComparison.OrdinalIgnoreCase) ? 1 : 0;
 
         MaskCustomCheck.IsChecked = Get(c, "ui_mask_custom", "0") == "1";
         LanModeCheck.IsChecked = Get(c, "lan_mode_enabled", "0") == "1";
@@ -169,8 +166,8 @@ public partial class SettingsWindow : Window
         { error = "Cleanup time must be a valid time of day (HH:MM)."; return false; }
         if (!IsIntInRange(MaxPauseBox.Text, 1, 240))
         { error = "Max pause must be 1–240 minutes."; return false; }
-        if (!IsIntInRange(CooldownBox.Text, 0, 10_080))
-        { error = "Cooldown must be 0–10080 minutes."; return false; }
+        if (!IsIntInRange(CooldownBox.Text, 1, 10_080))
+        { error = "Cooldown must be 1–10080 minutes."; return false; }
         if (!IsIntInRange(MetricsBox.Text, 5, 3_600))
         { error = "Metrics refresh must be 5–3600 seconds."; return false; }
 
@@ -184,7 +181,6 @@ public partial class SettingsWindow : Window
         payload["emergency_disable_cooldown_minutes"] = CooldownBox.Text.Trim();
         payload["metrics_refresh_seconds"] = MetricsBox.Text.Trim();
         payload["blocklist_url"] = url;
-        payload["ui_theme"] = SelectedTheme();
         payload["ui_mask_custom"] = MaskCustomCheck.IsChecked == true ? "1" : "0";
         payload["lan_mode_enabled"] = LanModeCheck.IsChecked == true ? "1" : "0";
         payload["safesearch_google"] = SafeSearchGoogleCheck.IsChecked == true ? "1" : "0";
@@ -344,9 +340,6 @@ public partial class SettingsWindow : Window
 
     // ── Helpers ────────────────────────────────────────────────────────────────
 
-    private string SelectedTheme()
-        => (ThemeCombo.SelectedItem as ComboBoxItem)?.Content as string ?? "dark";
-
     private string SelectedYouTubeLevel()
         => string.Equals(
             (YouTubeLevelCombo.SelectedItem as ComboBoxItem)?.Content as string,
@@ -358,10 +351,15 @@ public partial class SettingsWindow : Window
     private void SetBusy(bool busy)
     {
         _busy = busy;
-        SaveBtn.IsEnabled = !busy;
-        SyncBtn.IsEnabled = !busy;
-        ExportBtn.IsEnabled = !busy;
-        CredentialBox.IsEnabled = !busy;
+        SetInputsEnabled(!busy);
+    }
+
+    private void SetInputsEnabled(bool enabled)
+    {
+        SaveBtn.IsEnabled = enabled;
+        SyncBtn.IsEnabled = enabled;
+        ExportBtn.IsEnabled = enabled;
+        CredentialBox.IsEnabled = enabled;
     }
 
     private void ClearMessages()
@@ -418,6 +416,7 @@ public partial class SettingsWindow : Window
     public sealed class CategoryToggle
     {
         public string Name { get; set; } = "";
+        public string Label => MainWindow.CategoryDisplayName(Name);
         public bool Enabled { get; set; }
     }
 }

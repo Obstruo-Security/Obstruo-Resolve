@@ -26,6 +26,16 @@ public partial class MainWindow : Window
     // service's MetricsUpdate (database-backed); incremented locally on each
     // live block event so the headline stays responsive between refreshes.
     private long _blocksToday = 0;
+    private long _blocksWeek = 0;
+
+    // Total active rules; null until the service reports them.
+    private int? _ruleTotal;
+
+    // Mirrors the "Mask custom domains" setting.
+    private bool _maskCustom;
+
+    // Shown in the feed while nothing has been blocked yet.
+    private string _stateEmptyText = "Waiting for service...";
 
     // Protection currently in emergency pause — drives the Stop/Resume button.
     private bool _isPaused;
@@ -38,8 +48,8 @@ public partial class MainWindow : Window
         ["Bypass"] = 0,
         ["Chat"] = 0,
         ["Games"] = 0,
+        ["Custom"] = 0,
     };
-    private const double CategoryBarMaxWidth = 180.0;
 
     // ── Uptime ────────────────────────────────────────────────────────────────
     // Anchored to the SERVICE start time, derived from StatusUpdate.UptimeSeconds
@@ -88,11 +98,17 @@ public partial class MainWindow : Window
             StartUptimeCounter();
             StartThreatBarPulse();
 
+            RenderCategoryBars();
+
             if (_ipc.LastStatus is { } lastStatus)
                 ApplyStatus(lastStatus);
+            if (_ipc.LastMetrics is { } lastMetrics)
+                ApplyMetrics(lastMetrics);
+            if (_ipc.LastAlert is { } lastAlert)
+                ShowAlert(lastAlert);
 
             if (_ipc.IsConnected)
-                _ = RefreshSafeSearchTilesAsync();
+                _ = RefreshFromSettingsAsync();
         }
         catch (Exception ex)
         {
@@ -109,8 +125,11 @@ public partial class MainWindow : Window
     private void StartUptimeCounter()
     {
         _uptimeTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+        var ticks = 0;
         _uptimeTimer.Tick += (_, _) =>
         {
+            if (++ticks % 30 == 0) RefreshFeedAges();
+
             if (_serviceStartUtc is null)
             {
                 UptimeText.Text = "--:--:--";
@@ -184,6 +203,26 @@ public partial class MainWindow : Window
         _activeFilter = category;
         _feedView?.Refresh();
         UpdateFilterTagVisuals(category);
+        UpdateFeedVisibility();
+    }
+
+    /// <summary>Shows the list, or a message when there is nothing to list.</summary>
+    private void UpdateFeedVisibility()
+    {
+        var empty = _feedView?.IsEmpty ?? true;
+        EmptyStateText.Text = _feedItems.Count > 0
+            ? "Nothing blocked in this category yet."
+            : _stateEmptyText;
+        EmptyState.Visibility = empty ? Visibility.Visible : Visibility.Collapsed;
+        LiveFeed.Visibility = empty ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void RefreshFeedAges()
+    {
+        if (_feedItems.Count == 0) return;
+        foreach (var item in _feedItems)
+            item.RelativeTime = ComputeRelativeTime(item.Timestamp);
+        _feedView?.Refresh();
     }
 
     private void UpdateFilterTagVisuals(string active)
@@ -210,6 +249,7 @@ public partial class MainWindow : Window
         Apply(FilterTagAI, FilterTagAIText, "AI");
         Apply(FilterTagBypass, FilterTagBypassText, "Bypass");
         Apply(FilterTagMalware, FilterTagMalwareText, "Malware");
+        Apply(FilterTagCustom, FilterTagCustomText, "Custom");
     }
 
     // ── Incident modal ────────────────────────────────────────────────────────
@@ -218,21 +258,20 @@ public partial class MainWindow : Window
     {
         if (LiveFeed.SelectedItem is not LiveFeedItem item) return;
 
-        var source = item.Category == "Custom" ? "custom" : "obstruo-builtin";
-        var blocked = source == "custom" ? "Custom Rule" : "System Blocklist";
+        var isCustom = item.Category == "Custom";
 
         var detail = new IncidentDetail
         {
             Domain = item.Domain,
             PlainDomain = item.PlainDomain,
             Time = item.Time,
-            RelativeTime = item.RelativeTime,
+            RelativeTime = ComputeRelativeTime(item.Timestamp),
             CategoryLabel = item.CategoryLabel,
             SeverityLabel = item.SeverityLabel,
             DeviceName = string.IsNullOrEmpty(item.DeviceName) ? "Unknown" : item.DeviceName,
-            Source = source,
+            IsCustom = isCustom,
             MitreTag = item.MitreTag,
-            BlockedBy = blocked,
+            BlockedBy = isCustom ? "Custom rule" : "Blocklist",
             CategoryBadgeBg = item.CategoryBadgeBg,
             CategoryTextBrush = item.CategoryTextBrush,
             SeverityBadgeBg = item.SeverityBadgeBg,
@@ -258,7 +297,8 @@ public partial class MainWindow : Window
         ModalSeverityText.Text = d.SeverityLabel;
         ModalSeverityText.Foreground = d.SeverityTextBrush;
         ModalDevice.Text = d.DeviceName;
-        ModalSource.Text = d.Source;
+        ModalRemoveBtn.Visibility = d.IsCustom ? Visibility.Visible : Visibility.Collapsed;
+        ModalBlocklistNote.Visibility = d.IsCustom ? Visibility.Collapsed : Visibility.Visible;
         ModalBlockedBy.Text = d.BlockedBy;
 
         var mitreVisibility = string.IsNullOrEmpty(d.MitreTag)
@@ -282,17 +322,14 @@ public partial class MainWindow : Window
     private void ModalCloseBtn_Click(object sender, RoutedEventArgs e)
         => CloseModal();
 
-    private void ModalAction_Click(object sender, MouseButtonEventArgs e)
-        => CloseModal();
-
-    private void ModalWhitelist_Click(object sender, MouseButtonEventArgs e)
+    private void ModalRemove_Click(object sender, MouseButtonEventArgs e)
     {
         e.Handled = true;
         var domain = _currentIncident?.PlainDomain;
         if (string.IsNullOrEmpty(domain)) { CloseModal(); return; }
 
         CloseModal();
-        ShowWhitelistDialog(domain, domainEditable: false);
+        ShowRemoveBlockDialog(domain);
     }
 
     // ── Whitelist / blocklist actions ─────────────────────────────────────────
@@ -313,20 +350,18 @@ public partial class MainWindow : Window
     private void WhitelistAdd_Click(object sender, MouseButtonEventArgs e)
     {
         var domain = WhitelistInput.Text.Trim();
-        ShowWhitelistDialog(
-            string.IsNullOrEmpty(domain) ? null : domain,
-            domainEditable: true);
+        ShowWhitelistDialog(string.IsNullOrEmpty(domain) ? null : domain);
     }
 
-    private void ShowWhitelistDialog(string? domain, bool domainEditable)
+    private void ShowWhitelistDialog(string? domain)
     {
         var dialog = new DomainCredentialDialog(
             title: "Add to Whitelist",
-            description: "The domain and all of its subdomains will always be allowed, " +
-                         "overriding every blocklist rule. Enter your PIN or password to confirm.",
+            description: "Covers the domain and all of its subdomains. A domain that is already " +
+                         "blocked can't be whitelisted: remove your block, or turn its category " +
+                         "off in Settings.",
             confirmLabel: "Add to Whitelist",
-            domain: domain,
-            domainEditable: domainEditable)
+            domain: domain)
         {
             Owner = this,
             Action = (d, credential) => _ipc.SendCommandAndWaitAsync(
@@ -402,6 +437,26 @@ public partial class MainWindow : Window
         dialog.ShowDialog();
     }
 
+    private void BlocklistRemove_Click(object sender, MouseButtonEventArgs e)
+        => ShowRemoveBlockDialog(null);
+
+    private void ShowRemoveBlockDialog(string? domain)
+    {
+        new DomainCredentialDialog(
+            title: "Remove a Block",
+            description: "Only domains you added yourself can be removed. Enter the domain exactly " +
+                         "as you added it, then your PIN or password.",
+            confirmLabel: "Remove Block",
+            domain: domain)
+        {
+            Owner = this,
+            Action = (d, credential) => _ipc.SendCommandAndWaitAsync(
+                ServiceCommand.RemoveDomain,
+                payload: new Dictionary<string, string> { ["domain"] = d },
+                credential: credential),
+        }.ShowDialog();
+    }
+
     // ── IPC event handlers ────────────────────────────────────────────────────
 
     private void OnHeartbeat(object? sender, HeartbeatMessage hb)
@@ -434,9 +489,9 @@ public partial class MainWindow : Window
             _serviceStartUtc = sentUtc.AddSeconds(-status.UptimeSeconds);
         }
 
+        UpdateRuleCounts(status.RuleCounts);   // first — the health card reads the total
         UpdateProtectionState(status.ProtectionState);
         UpdateDnsHealth(status.UpstreamHealthy);
-        UpdateRuleCounts(status.RuleCounts);
     }
 
     /// <summary>Service gone: drop everything it last reported, so a dead service
@@ -446,7 +501,20 @@ public partial class MainWindow : Window
         var neutral = new SolidColorBrush(Color.FromRgb(0x88, 0x90, 0xB8));
 
         _serviceStartUtc = null;
+        _ruleTotal = null;
         UpdateProtectionState(null);
+
+        foreach (var (dot, text) in new[]
+                 {
+                     (SafeSearchGoogleDot, SafeSearchGoogleStatus),
+                     (SafeSearchYouTubeDot, SafeSearchYouTubeStatus),
+                     (SafeSearchBingDot, SafeSearchBingStatus),
+                 })
+        {
+            text.Text = "Unknown";
+            text.Foreground = neutral;
+            dot.Fill = Rgb(0x2A, 0x2E, 0x42);
+        }
 
         DnsHealthText.Text = "Waiting for service...";
         DnsHealthText.Foreground = neutral;
@@ -457,7 +525,7 @@ public partial class MainWindow : Window
         TileRulesText.Text = "Loading rule count...";
         RuleCountText.Text = "—";
         HealthRulesText.Text = "Loading rule count...";
-        BlocklistFooterText.Text = "Rule counts load from the service · domains masked by design";
+        BlocklistFooterText.Text = "Rule counts load from the service · built-in domains are masked";
         CategoryChips.ItemsSource = null;
     }
 
@@ -481,15 +549,16 @@ public partial class MainWindow : Window
 
         // Zero when every category is switched off: nothing is being filtered.
         var total = counts.Values.Sum();
+        _ruleTotal = total;
         BlocklistStatusText.Text = total > 0 ? "Charlie-Beta4377 · Loaded" : "No rules active";
         BlocklistStatusText.Foreground = new SolidColorBrush(total > 0
             ? Color.FromRgb(0x60, 0xC8, 0x88)
             : Color.FromRgb(0xF5, 0x9E, 0x0B));
-        TileRulesText.Text = $"{total:N0} rules · Ships with app updates";
+        TileRulesText.Text = $"{total:N0} rules active";
         RuleCountText.Text = total.ToString("N0");
-        HealthRulesText.Text = $"{total:N0} rules loaded · Updates ship with new versions";
-        BlocklistFooterText.Text = $"{total:N0} system rules active · domains masked by design";
-        CategoryChips.ItemsSource = counts.Select(kv => $"{kv.Key} ({kv.Value:N0})").ToList();
+        HealthRulesText.Text = $"{total:N0} rules loaded";
+        BlocklistFooterText.Text = $"{total:N0} rules active · built-in domains are masked";
+        CategoryChips.ItemsSource = counts.Select(kv => $"{CategoryDisplayName(kv.Key)} ({kv.Value:N0})").ToList();
     }
 
     private void OnMetricsUpdate(object? sender, MetricsUpdateMessage metrics)
@@ -502,29 +571,20 @@ public partial class MainWindow : Window
         Dispatcher.Invoke(() =>
         {
             var source = le.Category == BlockCategory.Custom ? "custom" : "obstruo-builtin";
-            var masked = Obstruo.Shared.DomainMasker.MaskBySource(le.Domain, source);
+            var masked = Obstruo.Shared.DomainMasker.MaskBySource(le.Domain, source, _maskCustom);
 
             var (catBg, catFg) = CategoryBadgeColors(le.Category);
             var (sevBg, sevFg) = SeverityBadgeColors(le.Severity);
 
             var item = new LiveFeedItem
             {
+                Timestamp = le.Timestamp,
                 Time = ParseTimestamp(le.Timestamp),
                 RelativeTime = ComputeRelativeTime(le.Timestamp),
                 Domain = masked,
                 PlainDomain = le.Domain,
                 Category = le.Category.ToString(),
-                CategoryLabel = le.Category switch
-                {
-                    BlockCategory.AIAdult => "AI ADULT",
-                    BlockCategory.Adult => "ADULT",
-                    BlockCategory.Malware => "MALWARE",
-                    BlockCategory.Chat => "CHAT",
-                    BlockCategory.Games => "GAMES",
-                    BlockCategory.Bypass => "BYPASS",
-                    BlockCategory.Custom => "CUSTOM",
-                    _ => le.Category.ToString().ToUpperInvariant(),
-                },
+                CategoryLabel = CategoryDisplayName(le.Category.ToString()).ToUpperInvariant(),
                 Severity = le.Severity.ToString(),
                 SeverityLabel = le.Severity.ToString().ToUpperInvariant(),
                 DeviceName = le.DeviceName,
@@ -541,15 +601,13 @@ public partial class MainWindow : Window
                 _feedItems.RemoveAt(_feedItems.Count - 1);
 
             _blocksToday++;
+            _blocksWeek++;
             TotalBlocksText.Text = _blocksToday.ToString("N0");
+            WeekBlocksText.Text = _blocksWeek.ToString("N0");
 
             UpdateCategoryStats(le.Category);
 
-            if (EmptyState.Visibility == Visibility.Visible)
-            {
-                EmptyState.Visibility = Visibility.Collapsed;
-                LiveFeed.Visibility = Visibility.Visible;
-            }
+            UpdateFeedVisibility();
 
             FeedCountBadge.Visibility = Visibility.Visible;
             FeedCountText.Text = _feedItems.Count.ToString();
@@ -565,14 +623,14 @@ public partial class MainWindow : Window
     {
         Dispatcher.Invoke(() => UpdateConnectionUi(connected));
         if (connected)
-            Dispatcher.Invoke(() => _ = RefreshSafeSearchTilesAsync());
+            Dispatcher.Invoke(() => _ = RefreshFromSettingsAsync());
     }
 
     // ── SafeSearch status tiles ───────────────────────────────────────────────
     // Reflects the live per-engine SafeSearch state from GetSettings (no
-    // credential needed). Refreshed on connect; a change made in the Settings
-    // window shows on the next reconnect. Purely cosmetic — never disrupts the UI.
-    private async Task RefreshSafeSearchTilesAsync()
+    // credential needed), plus the custom-domain masking preference. Refreshed on
+    // connect and when the Settings window closes. Never disrupts the UI.
+    private async Task RefreshFromSettingsAsync()
     {
         try
         {
@@ -587,7 +645,7 @@ public partial class MainWindow : Window
                 var on = cfg.TryGetProperty(key, out var v) && v.GetString() == "1";
                 status.Text = on ? "Active" : "Not active";
                 status.Foreground = new SolidColorBrush(
-                    (Color)ColorConverter.ConvertFromString(on ? "#22C55E" : "#3a4060"));
+                    (Color)ColorConverter.ConvertFromString(on ? "#22C55E" : "#7880a8"));
                 dot.Fill = new SolidColorBrush(
                     (Color)ColorConverter.ConvertFromString(on ? "#22C55E" : "#2a2e42"));
             }
@@ -595,8 +653,24 @@ public partial class MainWindow : Window
             Set("safesearch_google", SafeSearchGoogleDot, SafeSearchGoogleStatus);
             Set("safesearch_youtube", SafeSearchYouTubeDot, SafeSearchYouTubeStatus);
             Set("safesearch_bing", SafeSearchBingDot, SafeSearchBingStatus);
+
+            SetMaskCustom(cfg.TryGetProperty("ui_mask_custom", out var m) && m.GetString() == "1");
         }
         catch { /* cosmetic tile — never break the dashboard over it */ }
+    }
+
+    /// <summary>Applies the masking preference to rows already on screen.</summary>
+    private void SetMaskCustom(bool mask)
+    {
+        if (_maskCustom == mask) return;
+        _maskCustom = mask;
+
+        foreach (var item in _feedItems.Where(i => i.Category == "Custom"))
+            item.Domain = Obstruo.Shared.DomainMasker.MaskBySource(item.PlainDomain, "custom", mask);
+        _feedView?.Refresh();
+
+        if (_ipc.LastMetrics is { } metrics)
+            RenderTopDomains(metrics);
     }
 
     // ── Category stats ────────────────────────────────────────────────────────
@@ -606,7 +680,7 @@ public partial class MainWindow : Window
     /// <summary>
     /// Maps a category label (BlockCategory value or DB category name — the DB
     /// has extra names like Paid/SexChat) to its dashboard bar row.
-    /// AIAdult/Paid count under Adult, SexChat under Chat; Custom has no row.
+    /// AIAdult/Paid count under Adult, SexChat under Chat.
     /// </summary>
     private static string? CategoryBarKey(string category) =>
         category.ToLowerInvariant() switch
@@ -619,6 +693,7 @@ public partial class MainWindow : Window
             "chat" => "Chat",
             "sexchat" => "Chat",
             "games" => "Games",
+            "custom" => "Custom",
             _ => null,
         };
 
@@ -639,7 +714,7 @@ public partial class MainWindow : Window
         {
             var c = _categoryCounts[k];
             count.Text = c.ToString("N0");
-            bar.Width = (double)c / max * CategoryBarMaxWidth;
+            bar.RenderTransform = new ScaleTransform((double)c / max, 1);
         }
 
         Apply("Adult", BarFillAdult, CatCountAdult);
@@ -647,9 +722,11 @@ public partial class MainWindow : Window
         Apply("Bypass", BarFillBypass, CatCountBypass);
         Apply("Chat", BarFillChat, CatCountChat);
         Apply("Games", BarFillGames, CatCountGames);
+        Apply("Custom", BarFillCustom, CatCountCustom);
 
         BypassAttemptsText.Text = _categoryCounts["Bypass"].ToString("N0");
-        BypassBlockedText.Text = _categoryCounts["Bypass"].ToString("N0");
+        BypassEmpty.Visibility = _categoryCounts["Bypass"] == 0
+            ? Visibility.Visible : Visibility.Collapsed;
     }
 
     // ── Metrics (database-backed, pushed by the service) ─────────────────────
@@ -659,7 +736,8 @@ public partial class MainWindow : Window
         // Headline numbers
         _blocksToday = metrics.BlocksToday;
         TotalBlocksText.Text = _blocksToday.ToString("N0");
-        WeekBlocksText.Text = metrics.BlocksWeek.ToString("N0");
+        _blocksWeek = metrics.BlocksWeek;
+        WeekBlocksText.Text = _blocksWeek.ToString("N0");
 
         // Category bars — replace local counters with DB truth
         foreach (var k in _categoryCounts.Keys.ToList())
@@ -686,7 +764,12 @@ public partial class MainWindow : Window
         HourlyChart.Draw(bars);
         ChartEmptyText.Visibility = any ? Visibility.Collapsed : Visibility.Visible;
 
-        // Top blocked domains — masked with the same rules as the live feed
+        RenderTopDomains(metrics);
+    }
+
+    /// <summary>Top blocked domains — masked with the same rules as the live feed.</summary>
+    private void RenderTopDomains(MetricsUpdateMessage metrics)
+    {
         if (metrics.TopDomains.Count > 0)
         {
             var rows = new List<TopDomainRow>();
@@ -699,9 +782,9 @@ public partial class MainWindow : Window
                 rows.Add(new TopDomainRow
                 {
                     Rank = rank++.ToString(),
-                    Domain = Obstruo.Shared.DomainMasker.MaskBySource(hit.Domain, source),
+                    Domain = Obstruo.Shared.DomainMasker.MaskBySource(hit.Domain, source, _maskCustom),
                     Hits = hit.Hits.ToString("N0"),
-                    CategoryLabel = hit.Category.ToUpperInvariant(),
+                    CategoryLabel = CategoryDisplayName(hit.Category).ToUpperInvariant(),
                     CategoryBadgeBg = catBg,
                     CategoryTextBrush = catFg,
                 });
@@ -716,6 +799,16 @@ public partial class MainWindow : Window
             TopDomainsEmpty.Visibility = Visibility.Visible;
         }
     }
+
+    /// <summary>DB category name → the name people see.</summary>
+    internal static string CategoryDisplayName(string name) =>
+        name.ToLowerInvariant() switch
+        {
+            "aiadult" => "AI adult",
+            "sexchat" => "Sex chat",
+            "paid" => "Paid adult",
+            _ => name,
+        };
 
     /// <summary>DB category name → BlockCategory for badge coloring.</summary>
     private static BlockCategory ParseCategory(string name) =>
@@ -765,7 +858,7 @@ public partial class MainWindow : Window
                 break;
 
             case AlertType.Port53Conflict:
-                text = "⚠  Port 53 conflict detected. Check the service logs for details.";
+                text = $"⚠  {alert.Message}";
                 break;
 
             case AlertType.ProxyUnresponsive:
@@ -830,9 +923,14 @@ public partial class MainWindow : Window
         ProtectionDot.Fill = new SolidColorBrush(chipFg);
 
         // Blocklist health card and the empty feed's message follow the same state
-        var active = state == ProtectionState.Active;
-        var healthFg = new SolidColorBrush(active ? Color.FromRgb(0x60, 0xC8, 0x88) : chipFg);
-        HealthText.Text = state is null ? "Waiting for service..." : $"Charlie-Beta4377 · {label}";
+        var noRules = state == ProtectionState.Active && _ruleTotal == 0;
+        var active = state == ProtectionState.Active && !noRules;
+        var healthFg = new SolidColorBrush(active ? Color.FromRgb(0x60, 0xC8, 0x88)
+            : noRules ? Color.FromRgb(0xF5, 0x9E, 0x0B)
+            : chipFg);
+        HealthText.Text = state is null ? "Waiting for service..."
+            : noRules ? "No rules active"
+            : $"Charlie-Beta4377 · {label}";
         HealthText.Foreground = healthFg;
         HealthIcon.Foreground = healthFg;
         HealthCard.Background = new SolidColorBrush(active
@@ -841,13 +939,15 @@ public partial class MainWindow : Window
         HealthCard.BorderBrush = new SolidColorBrush(active
             ? Color.FromRgb(0x1A, 0x40, 0x28)
             : Color.FromRgb(0x1B, 0x1F, 0x2C));
-        EmptyStateText.Text = state switch
+        _stateEmptyText = state switch
         {
             null => "Waiting for service...",
+            ProtectionState.Active when noRules => "No rules are active — nothing is being blocked right now.",
             ProtectionState.Active => "Protection is active — blocked domains will appear here in real time.",
             ProtectionState.DisabledTemporary => "Protection is paused — nothing is being blocked right now.",
             _ => $"Protection status: {label}",
         };
+        UpdateFeedVisibility();
 
         // Stop/Resume button follows the pause state
         _isPaused = state == ProtectionState.DisabledTemporary;
@@ -1025,6 +1125,7 @@ public partial class MainWindow : Window
     {
         var dialog = new SettingsWindow(_ipc) { Owner = this };
         dialog.ShowDialog();
+        _ = RefreshFromSettingsAsync();
     }
 
     // ── Cleanup ───────────────────────────────────────────────────────────────
@@ -1047,10 +1148,11 @@ public partial class MainWindow : Window
 
 public class LiveFeedItem
 {
+    public string Timestamp { get; set; } = "";
     public string Time { get; set; } = "";
     public string RelativeTime { get; set; } = "";
     public string Domain { get; set; } = "";
-    public string PlainDomain { get; set; } = "";   // unmasked — needed for whitelist actions
+    public string PlainDomain { get; set; } = "";   // unmasked — needed for the remove action
     public string Category { get; set; } = "";
     public string CategoryLabel { get; set; } = "";
     public string Severity { get; set; } = "";
@@ -1086,7 +1188,7 @@ public class IncidentDetail
     public string CategoryLabel { get; set; } = "";
     public string SeverityLabel { get; set; } = "";
     public string DeviceName { get; set; } = "";
-    public string Source { get; set; } = "";
+    public bool IsCustom { get; set; }
     public string MitreTag { get; set; } = "";
     public string BlockedBy { get; set; } = "";
     public Brush CategoryBadgeBg { get; set; } = Brushes.Transparent;

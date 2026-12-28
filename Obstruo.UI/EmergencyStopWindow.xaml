@@ -53,7 +53,7 @@
                                VerticalAlignment="Center" Margin="18,0,0,0"/>
                     <Button x:Name="CloseBtn" Content="✕" Width="44" Height="44"
                             HorizontalAlignment="Right" FontSize="13"
-                            Foreground="#6870a0" Background="Transparent" BorderThickness="0"
+                            Foreground="#7880a8" Background="Transparent" BorderThickness="0"
                             Cursor="Hand" Click="CloseBtn_Click"/>
                 </Grid>
             </Border>

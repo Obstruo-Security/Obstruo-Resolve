@@ -27,22 +27,23 @@ configuration, blocklist data, and history live in an encrypted local database.
 
 ![Obstruo dashboard before activation: status bar along the top, protection summary on the left, live activity feed, bypass attempts and blocklist on the right, all counters at zero](readme-assets/dashboard.png)
 
-*Captured before protection was activated, so the counters read zero and the status
-shows "Unknown". They fill in once the service is running and starts blocking.*
+*Captured in v1.0.4 before protection was activated, so the counters read zero and the
+status shows "Unknown". They fill in once the service is running and starts blocking.
+v1.0.5 changes some of these tiles.*
 
 - **Top bar** — threat level, protection state, and service uptime, with buttons to
   stop protection, open settings, or uninstall. Stopping, uninstalling, and saving
   settings all require your PIN or password.
 - **Status strip** — whether the upstream DNS resolvers are responding, how many
   blocklist rules are loaded, and which build you are running.
-- **Protection summary** — domains blocked today and this week, a breakdown by
+- **Protection summary** — blocked lookups today and this week, a breakdown by
   category, an hourly activity chart, and the most-blocked domains of the day.
 - **Live activity feed** — each blocked domain as it happens, with its time and
-  category. Filter it by adult, chat, games, AI, bypass, or malware.
+  category. Filter it by adult, chat, games, AI, bypass, malware, or custom blocks.
 - **Bypass attempts** — today's blocked lookups of sites in the bypass category,
   such as VPNs and proxies (built in from **v1.0.5**; empty by default before that).
-- **Blocklist** — rule counts per category, and a PIN-protected button to add your
-  own domains. Built-in domains are always shown masked (`e*****e.com`).
+- **Blocklist** — rule counts per category, and PIN-protected buttons to add or
+  remove your own domains (removing is new in **v1.0.5**). Built-in domains are always shown masked (`e*****e.com`).
 
 ## 🛡️ Features
 
@@ -74,10 +75,12 @@ shows "Unknown". They fill in once the service is running and starts blocking.*
   rather than silently reopening the internet.
 
 **Control & safety**
-- PIN- or password-gated changes, with a recovery code and optional **Windows
-  Hello** unlock.
+- PIN- or password-gated changes, with a recovery code if you lose both. Windows Hello
+  is deliberately not offered: it would accept whoever is signed in to Windows,
+  including the person being filtered.
 - **Temporary blocks (v1.0.4)** — a custom block can lift itself after 15 minutes,
-  1 hour, 1 day, or 1 week. Allow-list exceptions stay until you remove them.
+  1 hour, 1 day, or 1 week. Allow-list exceptions stay until you remove them,
+  and can't override a domain that is on the blocklist.
 - **Emergency pause** with a hard maximum duration, a cooldown between uses, and
   automatic resume — it can't be chained into a permanent bypass.
 - **Self-protection** — a watchdog process keeps the service alive, a tamper

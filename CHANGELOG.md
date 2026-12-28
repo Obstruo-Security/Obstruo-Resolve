@@ -4,13 +4,25 @@
 
 - **VPN and proxy blocking.** The Bypass category now ships with 55 well-known VPN, web proxy, and Tor sites. It was empty before, so these sites resolved and no incident was ever opened. Existing installs pick up the list on upgrade.
 
+- **Remove a custom block.** Blocks you added yourself can now be removed from the Blocklist card or from a blocked item's details, with your PIN or password. The service always supported this, but the dashboard had no button for it.
+- **Custom blocks have their own category row and feed filter.** They were counted in the total but shown nowhere.
+
 ## 🛠️ Fixed
 
 - **One incident per attempt, not per lookup.** Repeat lookups of the same site from the same device within an hour join the incident that is already open. An installed VPN client retries constantly and would otherwise open one every time.
 - **Incidents now expire with the activity log.** Their titles contain the blocked site, but log retention never deleted them.
 - **Removed dashboard tiles that measured nothing.** Both "Slipped through" tiles and "Trend analysis" were fixed text, so they showed "0" and "Clean" even with the service disconnected.
 - **The dashboard no longer looks protected when it isn't.** "Protection is active" and the blocklist's "Loaded" and "Active" labels were fixed text. They now follow the service: paused, error, no rules active, or waiting for the service. If the service stops, the dashboard clears its last known status instead of still showing "Active" and "Healthy".
-- **Rule count, DNS health, and uptime load on startup.** The service sends them on connect, before the PIN screen, so the dashboard opened too late to see them.
+- **Rule count, DNS health, and uptime load on startup.** The service sends them on connect, before the PIN screen, so the dashboard opened too late to see them. Block counts had the same problem.
+- **The dashboard now says why the filter failed to start.** Port 53 conflicts and startup errors were announced before any dashboard could connect, so the banner never appeared. A database that can't be opened no longer crashes the service while it reports the failure.
+- **Protection no longer shows "Active" during a pause.** The tamper detector's all-clear could overwrite the paused state. A filter that isn't running can no longer be "paused" either.
+- **Rule counts and SafeSearch tiles update after a change** instead of waiting for a reconnect. SafeSearch shows "Unknown" until the service reports it.
+- **Settings:** the window can be closed when the service is down, "Mask custom domains" now works, and the export format has a default. The theme choice is gone because it never did anything. The pause cooldown minimum is 1 minute; 0 was accepted but treated as 60.
+- **Setup:** the PIN hint said 4 to 8 digits, but 6 to 8 are required. The last page no longer points to a credential setting that doesn't exist.
+- **Removed controls that did nothing:** "Auto-scroll", "Mark Reviewed", and "Add to Whitelist" on blocked items, which the service always refused. The whitelist no longer claims to override the blocklist.
+- **Corrected labels:** "nothing slips through", the rule-count captions, the bypass panel's duplicate number, and its "none detected" note that never went away.
+- **Layout:** the close button is no longer cut off at the smallest window size, feed headings line up with their columns, category bars use their full width, large counts fit, dim text is readable, and scrollbars are dark.
+- **Docs:** Windows Hello unlock was advertised but is deliberately disabled. Whitelist and custom-block instructions now match the app.
 
 ## ⚠️ Before upgrading
 

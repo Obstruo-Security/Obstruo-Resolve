@@ -202,10 +202,20 @@ public sealed class IpcServer
     /// </summary>
     public bool IsProtectionPaused => DateTime.UtcNow < _pausedUntil;
 
+    // Why the filter is in Error. Startup failures happen before any dashboard can
+    // connect, so the reason is re-sent to each client that connects later.
+    private volatile AlertMessage? _errorAlert;
+
     /// <summary>Called by Worker when protection state changes. Broadcasts a StatusUpdate immediately.</summary>
     public void SetProtectionState(ProtectionState state)
     {
+        // TamperDetector clears back to Active on its own timer, which can land
+        // inside an emergency pause — filtering is still off, so keep saying so.
+        if (state == ProtectionState.Active && IsProtectionPaused)
+            state = ProtectionState.DisabledTemporary;
+
         _protectionState = state;
+        if (state != ProtectionState.Error) _errorAlert = null;
         Broadcast(BuildStatus());
     }
 
@@ -228,8 +238,20 @@ public sealed class IpcServer
         BlockCount = (int)Interlocked.Read(ref _blockCountTotal),
         ThreatLevel = ThreatLevel.Low,
         UpstreamHealthy = _upstreamHealthy,
-        RuleCounts = _blocklist.GetCategoryCounts()
+        RuleCounts = TryGetRuleCounts()
     };
+
+    // Startup reports Error through BuildStatus precisely when the database may be
+    // unusable — a failed count must not take the status message down with it.
+    private Dictionary<string, int>? TryGetRuleCounts()
+    {
+        try { return _blocklist.GetCategoryCounts(); }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Rule counts unavailable for status update");
+            return null;
+        }
+    }
 
     // ═══════════════════════════════════════════════════════════════════════════
     //  BROADCAST  (called by other services to push events to the UI)
@@ -246,7 +268,10 @@ public sealed class IpcServer
     }
 
     public void BroadcastAlert(AlertMessage message)
-        => Broadcast(message);
+    {
+        if (_protectionState == ProtectionState.Error) _errorAlert = message;
+        Broadcast(message);
+    }
 
     public void BroadcastStatusUpdate(StatusUpdateMessage message)
         => Broadcast(message);
@@ -317,6 +342,8 @@ public sealed class IpcServer
         try
         {
             Broadcast(_metrics.GetCurrentMetrics());
+            // Rule counts also change without a command: feed auto-sync, expired blocks.
+            Broadcast(BuildStatus());
         }
         catch (Exception ex)
         {
@@ -415,6 +442,8 @@ public sealed class IpcServer
         {
             client.OutboundQueue.Writer.TryWrite(IpcSerializer.Serialize(BuildStatus()));
             client.OutboundQueue.Writer.TryWrite(IpcSerializer.Serialize(_metrics.GetCurrentMetrics()));
+            if (_errorAlert is { } alert)
+                client.OutboundQueue.Writer.TryWrite(IpcSerializer.Serialize(alert));
         }
         catch (Exception ex)
         {
@@ -567,7 +596,7 @@ public sealed class IpcServer
 
         try
         {
-            return command.CommandType switch
+            var response = command.CommandType switch
             {
                 ServiceCommand.GetStatus => Ok(command, state: _protectionState),
                 ServiceCommand.GetMetrics => HandleGetMetrics(command),
@@ -595,6 +624,14 @@ public sealed class IpcServer
 
                 _ => Fail(command, $"Unknown command: {command.CommandType}")
             };
+
+            // These change the rule counts — tell the dashboard right away.
+            if (response.Success && command.CommandType is ServiceCommand.AddDomain
+                    or ServiceCommand.RemoveDomain or ServiceCommand.SyncBlocklist
+                    or ServiceCommand.UpdateConfig)
+                Broadcast(BuildStatus());
+
+            return response;
         }
         catch (Exception ex)
         {
@@ -668,6 +705,10 @@ public sealed class IpcServer
         if (IsProtectionPaused)
             return Fail(command, "Protection is already paused.");
 
+        if (_protectionState == ProtectionState.Error)
+            return Fail(command, "The filter isn't running, so there is nothing to pause. " +
+                                 "Restart the Obstruo service first.");
+
         if (DateTime.TryParse(
                 ReadConfigValue("emergency_cooldown_until"), null,
                 System.Globalization.DateTimeStyles.RoundtripKind, out var cooldownUntil)
@@ -738,7 +779,8 @@ public sealed class IpcServer
             ["cleanup_time"] = v => TimeSpan.TryParse(v, out var t)
                                     && t >= TimeSpan.Zero && t < TimeSpan.FromDays(1),
             ["emergency_disable_max_minutes"] = v => int.TryParse(v, out var i) && i is > 0 and <= 240,
-            ["emergency_disable_cooldown_minutes"] = v => int.TryParse(v, out var i) && i is >= 0 and <= 10_080,
+            // Minimum 1: a zero cooldown would let pauses be chained forever.
+            ["emergency_disable_cooldown_minutes"] = v => int.TryParse(v, out var i) && i is > 0 and <= 10_080,
             ["metrics_refresh_seconds"] = v => int.TryParse(v, out var i) && i is >= 5 and <= 3_600,
             ["blocklist_url"] = v => v.Length == 0
                                      || v.StartsWith("https://", StringComparison.OrdinalIgnoreCase),

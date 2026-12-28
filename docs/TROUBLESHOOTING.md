@@ -12,12 +12,12 @@ usually Obstruo protecting you, not a crash — the fixes below tell the two apa
 
 ## Windows warns "Windows protected your PC" on first run
 
-Expected. The first public build is **not code-signed yet**, so Microsoft
-SmartScreen has no reputation for it.
+Expected. Builds are **not yet signed with a publicly trusted certificate**, so
+Microsoft SmartScreen has no reputation for them.
 
 1. Verify the download first: compare the SHA-256 printed on the
    [release page](https://github.com/Obstruo-Security/Obstruo-Resolve/releases/latest)
-   against your file — in PowerShell: `Get-FileHash .\Obstruo-v1.0.3-win-x64.zip`.
+   against your file — in PowerShell: `Get-FileHash .\<the file you downloaded>`.
 2. If it matches, click **More info → Run anyway**.
 
 If the hash does **not** match, do not run it — re-download and report it.
@@ -48,7 +48,7 @@ genuinely down. Open the dashboard — the banner tells you which:
 
 | Dashboard shows | Meaning | Fix |
 |---|---|---|
-| **Active** | Filtering is on; the site you tried is blocked | Working as intended — whitelist it if it should be allowed (below) |
+| **Active** | Filtering is on; the site you tried is blocked | Working as intended — see "A site I need is blocked" below |
 | **Port 53 conflict** | Another DNS app (Acrylic, pi-hole for Windows, dnscrypt-proxy, Internet Connection Sharing) already owns port 53 | Stop that app, then restart the service (below) |
 | **Error / proxy unresponsive** | The filter stopped answering; Obstruo is restarting itself | Wait ~1 minute — it self-heals. If it doesn't, see the next section |
 | Dashboard **won't open at all** | The service isn't running | See "The app won't open and internet is dead" |
@@ -94,10 +94,15 @@ policies), then reinstall.
 
 ## A site I need is blocked
 
-Add it to the allow-list from the dashboard (**Whitelist → Add domain**). This
-requires your PIN or password. A whitelisted domain covers itself and all its
-subdomains and overrides every block rule. You can set an expiry for a temporary
-allow.
+What to do depends on why it is blocked. Each option needs your PIN or password.
+
+- **You added the block yourself:** dashboard → Blocklist → **Remove (PIN)**
+  (v1.0.5). Enter the domain exactly as you added it.
+- **It is on the built-in list or a feed:** single entries can't be allowed. Turn
+  off the category it belongs to in Settings.
+
+The whitelist does not unblock either kind. It refuses domains that are already on
+the blocklist.
 
 ---
 

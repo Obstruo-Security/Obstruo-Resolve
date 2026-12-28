@@ -65,8 +65,8 @@ Every domain in the DB carries a **source**:
 
 | Source | Set by | Touched by sync? |
 |---|---|---|
-| `charlie-beta4377` | built-in seed | **Never** |
-| `custom` | you (Add-domain / whitelist) | **Never** |
+| `obstruo-builtin` | built-in seed | **Never** |
+| `custom` | you (Blocklist → Add) | **Never** |
 | `sync` | a feed | **Fully reconciled** |
 
 On each successful sync, the `sync`-sourced rows are made to exactly match the

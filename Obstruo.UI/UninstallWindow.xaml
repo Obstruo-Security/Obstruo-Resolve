@@ -75,7 +75,7 @@
                     </StackPanel>
                     <Button x:Name="CloseBtn" Content="✕" Width="48" Height="52"
                             HorizontalAlignment="Right" FontSize="13"
-                            Foreground="#6870A0" Background="Transparent" BorderThickness="0"
+                            Foreground="#7880a8" Background="Transparent" BorderThickness="0"
                             Cursor="Hand" Click="CloseBtn_Click"/>
                 </Grid>
             </Border>
@@ -107,7 +107,7 @@
                 </TextBlock>
 
                 <TextBlock Text="PIN OR PASSWORD" FontFamily="Segoe UI" FontSize="10"
-                           FontWeight="Bold" Foreground="#6870A0" Margin="0,0,0,6"/>
+                           FontWeight="Bold" Foreground="#7880a8" Margin="0,0,0,6"/>
 
                 <Border Background="#050B15" BorderBrush="#1B1F2C" BorderThickness="1" CornerRadius="8">
                     <Grid>

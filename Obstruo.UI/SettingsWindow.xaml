@@ -92,7 +92,7 @@
                                VerticalAlignment="Center" Margin="18,0,0,0"/>
                     <Button x:Name="CloseBtn" Content="✕" Width="44" Height="44"
                             HorizontalAlignment="Right" FontSize="13"
-                            Foreground="#6870a0" Background="Transparent" BorderThickness="0"
+                            Foreground="#7880a8" Background="Transparent" BorderThickness="0"
                             Cursor="Hand" Click="CloseBtn_Click"/>
                 </Grid>
             </Border>
@@ -111,7 +111,7 @@
                             <DataTemplate>
                                 <Border Background="#0A0F1A" BorderBrush="#1B1F2C" BorderThickness="1"
                                         CornerRadius="6" Padding="12,8" Margin="0,0,0,6">
-                                    <CheckBox Content="{Binding Name}" IsChecked="{Binding Enabled, Mode=TwoWay}"
+                                    <CheckBox Content="{Binding Label}" IsChecked="{Binding Enabled, Mode=TwoWay}"
                                               Foreground="#E8EAF0" FontFamily="Segoe UI" FontSize="12"
                                               VerticalContentAlignment="Center"/>
                                 </Border>
@@ -132,7 +132,7 @@
                     <TextBlock Text="EMERGENCY PAUSE" Style="{StaticResource SectionHeader}"/>
                     <TextBlock Text="MAX PAUSE (MINUTES, 1–240)" Style="{StaticResource FieldLabel}"/>
                     <TextBox x:Name="MaxPauseBox" Style="{StaticResource EntryBox}"/>
-                    <TextBlock Text="COOLDOWN AFTER PAUSE (MINUTES, 0–10080)" Style="{StaticResource FieldLabel}" Margin="0,12,0,6"/>
+                    <TextBlock Text="COOLDOWN AFTER PAUSE (MINUTES, 1–10080)" Style="{StaticResource FieldLabel}" Margin="0,12,0,6"/>
                     <TextBox x:Name="CooldownBox" Style="{StaticResource EntryBox}"/>
 
                     <!-- Logs -->
@@ -144,28 +144,24 @@
 
                     <!-- Display -->
                     <TextBlock Text="DISPLAY" Style="{StaticResource SectionHeader}"/>
-                    <TextBlock Text="THEME" Style="{StaticResource FieldLabel}"/>
-                    <ComboBox x:Name="ThemeCombo" FontFamily="Segoe UI" FontSize="13" Height="34"
-                              Foreground="#0D0D14">
-                        <ComboBoxItem Content="dark"/>
-                        <ComboBoxItem Content="light"/>
-                    </ComboBox>
                     <Border Background="#0A0F1A" BorderBrush="#1B1F2C" BorderThickness="1"
-                            CornerRadius="6" Padding="12,8" Margin="0,10,0,0">
+                            CornerRadius="6" Padding="12,8">
                         <CheckBox x:Name="MaskCustomCheck"
                                   Content="Mask custom domains in the dashboard"
                                   Foreground="#E8EAF0" FontFamily="Segoe UI" FontSize="12"
                                   VerticalContentAlignment="Center"/>
                     </Border>
+
+                    <TextBlock Text="NETWORK" Style="{StaticResource SectionHeader}"/>
                     <Border Background="#0A0F1A" BorderBrush="#1B1F2C" BorderThickness="1"
-                            CornerRadius="6" Padding="12,8" Margin="0,8,0,0">
+                            CornerRadius="6" Padding="12,8">
                         <StackPanel>
                             <CheckBox x:Name="LanModeCheck"
                                       Content="Filter DNS for other devices on this network (LAN mode)"
                                       Foreground="#E8EAF0" FontFamily="Segoe UI" FontSize="12"
                                       VerticalContentAlignment="Center"/>
                             <TextBlock Text="Off by default. Opens an inbound DNS port on private networks so routed devices can use Obstruo. Applies on next service restart."
-                                       Foreground="#6870a0" FontFamily="Segoe UI" FontSize="11"
+                                       Foreground="#7880a8" FontFamily="Segoe UI" FontSize="11"
                                        TextWrapping="Wrap" Margin="26,4,0,0"/>
                         </StackPanel>
                     </Border>
@@ -191,7 +187,7 @@
                                 <ComboBoxItem Content="Strict"/>
                             </ComboBox>
                             <TextBlock Text="On by default. DuckDuckGo has no DNS SafeSearch mechanism, so it cannot be enforced."
-                                       Foreground="#6870a0" FontFamily="Segoe UI" FontSize="11"
+                                       Foreground="#7880a8" FontFamily="Segoe UI" FontSize="11"
                                        TextWrapping="Wrap" Margin="0,6,0,0"/>
                         </StackPanel>
                     </Border>
@@ -209,7 +205,7 @@
                             <ColumnDefinition Width="10"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <ComboBox x:Name="ExportFormatCombo" Grid.Column="0" Height="34"
+                        <ComboBox x:Name="ExportFormatCombo" SelectedIndex="0" Grid.Column="0" Height="34"
                                   Foreground="#0D0D14" VerticalAlignment="Center">
                             <ComboBoxItem Content="CSV"/>
                             <ComboBoxItem Content="JSON"/>
@@ -219,7 +215,7 @@
                                 Click="ExportBtn_Click"/>
                     </Grid>
                     <TextBlock Text="Requires your PIN or password below. Saves the last 30 days of blocked events."
-                               Foreground="#6870a0" FontFamily="Segoe UI" FontSize="11"
+                               Foreground="#7880a8" FontFamily="Segoe UI" FontSize="11"
                                TextWrapping="Wrap" Margin="0,6,0,0"/>
 
                 </StackPanel>
@@ -258,7 +254,7 @@
                     </Grid>
 
                     <TextBlock x:Name="BuildInfoText" FontFamily="Segoe UI" FontSize="11"
-                               Foreground="#6870a0" HorizontalAlignment="Center"
+                               Foreground="#7880a8" HorizontalAlignment="Center"
                                Margin="0,14,0,0" Text=""/>
                 </StackPanel>
             </Border>

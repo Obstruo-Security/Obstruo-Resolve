@@ -96,6 +96,12 @@ public sealed class IpcClient : IDisposable
     /// </summary>
     public StatusUpdateMessage? LastStatus { get; private set; }
 
+    /// <summary>Last metrics received; same reason as <see cref="LastStatus"/>.</summary>
+    public MetricsUpdateMessage? LastMetrics { get; private set; }
+
+    /// <summary>Last alert received; same reason as <see cref="LastStatus"/>.</summary>
+    public AlertMessage? LastAlert { get; private set; }
+
     // ─────────────────────────────────────────────────────────────────────────
 
     public IpcClient(ILogger<IpcClient> logger)
@@ -344,6 +350,7 @@ public sealed class IpcClient : IDisposable
                     break;
 
                 case AlertMessage alert:
+                    LastAlert = alert;
                     AlertReceived?.Invoke(this, alert);
                     break;
 
@@ -353,6 +360,7 @@ public sealed class IpcClient : IDisposable
                     break;
 
                 case MetricsUpdateMessage metrics:
+                    LastMetrics = metrics;
                     MetricsUpdateReceived?.Invoke(this, metrics);
                     break;
 
@@ -417,7 +425,12 @@ public sealed class IpcClient : IDisposable
     {
         if (IsConnected == connected) return;
         IsConnected = connected;
-        if (!connected) LastStatus = null;
+        if (!connected)
+        {
+            LastStatus = null;
+            LastMetrics = null;
+            LastAlert = null;
+        }
 
         try { ConnectionChanged?.Invoke(this, connected); }
         catch (Exception ex)

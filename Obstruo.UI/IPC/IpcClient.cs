@@ -89,6 +89,13 @@ public sealed class IpcClient : IDisposable
     /// <summary>Current connection state. Set before ConnectionChanged fires.</summary>
     public bool IsConnected { get; private set; }
 
+    /// <summary>
+    /// Last status received on this connection; null while disconnected. The
+    /// service sends its status snapshot on connect, which happens before the PIN
+    /// screen — the dashboard opens later and would otherwise never see it.
+    /// </summary>
+    public StatusUpdateMessage? LastStatus { get; private set; }
+
     // ─────────────────────────────────────────────────────────────────────────
 
     public IpcClient(ILogger<IpcClient> logger)
@@ -341,6 +348,7 @@ public sealed class IpcClient : IDisposable
                     break;
 
                 case StatusUpdateMessage status:
+                    LastStatus = status;
                     StatusUpdateReceived?.Invoke(this, status);
                     break;
 
@@ -409,6 +417,7 @@ public sealed class IpcClient : IDisposable
     {
         if (IsConnected == connected) return;
         IsConnected = connected;
+        if (!connected) LastStatus = null;
 
         try { ConnectionChanged?.Invoke(this, connected); }
         catch (Exception ex)

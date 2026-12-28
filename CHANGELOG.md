@@ -9,6 +9,8 @@
 - **One incident per attempt, not per lookup.** Repeat lookups of the same site from the same device within an hour join the incident that is already open. An installed VPN client retries constantly and would otherwise open one every time.
 - **Incidents now expire with the activity log.** Their titles contain the blocked site, but log retention never deleted them.
 - **Removed dashboard tiles that measured nothing.** Both "Slipped through" tiles and "Trend analysis" were fixed text, so they showed "0" and "Clean" even with the service disconnected.
+- **The dashboard no longer looks protected when it isn't.** "Protection is active" and the blocklist's "Loaded" and "Active" labels were fixed text. They now follow the service: paused, error, no rules active, or waiting for the service. If the service stops, the dashboard clears its last known status instead of still showing "Active" and "Healthy".
+- **Rule count, DNS health, and uptime load on startup.** The service sends them on connect, before the PIN screen, so the dashboard opened too late to see them.
 
 ## ⚠️ Before upgrading
 

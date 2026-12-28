@@ -188,7 +188,7 @@
                 <Border Grid.Column="1" BorderBrush="#0f1528" BorderThickness="0,0,0.5,0" Padding="20,12">
                     <StackPanel>
                         <TextBlock Text="BLOCKLIST STATUS" FontFamily="Segoe UI" FontSize="9" FontWeight="Bold" Foreground="#3a4060" Margin="0,0,0,5"/>
-                        <TextBlock Text="Charlie-Beta4377 · Loaded" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#60c888" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="BlocklistStatusText" Text="Waiting for service..." FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#8890b8" TextWrapping="Wrap"/>
                         <TextBlock x:Name="TileRulesText" Text="Loading rule count..." FontFamily="Segoe UI" FontSize="10" FontWeight="SemiBold" Foreground="#6870a0" Margin="0,5,0,0"/>
                     </StackPanel>
                 </Border>
@@ -379,12 +379,12 @@
                                     </Grid>
                                 </Border>
 
-                                <!-- Blocklist health -->
-                                <Border Background="#050e08" BorderBrush="#1a4028" BorderThickness="1" CornerRadius="8" Padding="13,10" Margin="0,14,0,0">
+                                <!-- Blocklist health — text and colors set from the service state -->
+                                <Border x:Name="HealthCard" Background="#050B15" BorderBrush="#1B1F2C" BorderThickness="1" CornerRadius="8" Padding="13,10" Margin="0,14,0,0">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="&#xEA6C;" FontFamily="{StaticResource TablerIcons}" FontSize="16" Foreground="#40a868" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="HealthIcon" Text="&#xEA6C;" FontFamily="{StaticResource TablerIcons}" FontSize="16" Foreground="#8890b8" Margin="0,0,10,0" VerticalAlignment="Center"/>
                                         <StackPanel>
-                                            <TextBlock Text="Charlie-Beta4377 · Active" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#60c888"/>
+                                            <TextBlock x:Name="HealthText" Text="Waiting for service..." FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Foreground="#8890b8"/>
                                             <TextBlock x:Name="HealthRulesText" Text="Loading rule count..." FontFamily="Segoe UI" FontSize="11" FontWeight="SemiBold" Foreground="#6870a0" Margin="0,2,0,0"/>
                                         </StackPanel>
                                     </StackPanel>
@@ -550,7 +550,7 @@
                                 <Border x:Name="EmptyState" Padding="8,28" Visibility="Visible">
                                     <StackPanel HorizontalAlignment="Center">
                                         <TextBlock Text="&#xEA6D;" FontFamily="{StaticResource TablerIcons}" FontSize="22" Foreground="#3a4060" HorizontalAlignment="Center" Margin="0,0,0,8"/>
-                                        <TextBlock Text="Protection is active — blocked domains will appear here in real time."
+                                        <TextBlock x:Name="EmptyStateText" Text="Waiting for service..."
                                                    FontFamily="Segoe UI" FontSize="12" FontWeight="SemiBold"
                                                    Foreground="#5a6288" TextWrapping="Wrap" TextAlignment="Center"
                                                    MaxWidth="360"/>

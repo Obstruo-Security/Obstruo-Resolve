@@ -88,6 +88,9 @@ public partial class MainWindow : Window
             StartUptimeCounter();
             StartThreatBarPulse();
 
+            if (_ipc.LastStatus is { } lastStatus)
+                ApplyStatus(lastStatus);
+
             if (_ipc.IsConnected)
                 _ = RefreshSafeSearchTilesAsync();
         }
@@ -414,17 +417,48 @@ public partial class MainWindow : Window
 
     private void OnStatusUpdate(object? sender, StatusUpdateMessage status)
     {
-        Dispatcher.Invoke(() =>
-        {
-            // Anchor uptime to the service's reported value so the counter tracks
-            // protection uptime across dashboard opens and reconnects.
-            if (status.UptimeSeconds >= 0)
-                _serviceStartUtc = DateTime.UtcNow.AddSeconds(-status.UptimeSeconds);
+        Dispatcher.Invoke(() => ApplyStatus(status));
+    }
 
-            UpdateProtectionState(status.ProtectionState);
-            UpdateDnsHealth(status.UpstreamHealthy);
-            UpdateRuleCounts(status.RuleCounts);
-        });
+    private void ApplyStatus(StatusUpdateMessage status)
+    {
+        // Anchor uptime to the service's reported value so the counter tracks
+        // protection uptime across dashboard opens and reconnects. Measured from
+        // when the message was sent: LastStatus can be minutes old by now.
+        if (status.UptimeSeconds >= 0)
+        {
+            var sentUtc = DateTimeOffset.TryParse(status.Timestamp,
+                System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.AssumeUniversal, out var sent)
+                    ? sent.UtcDateTime : DateTime.UtcNow;
+            _serviceStartUtc = sentUtc.AddSeconds(-status.UptimeSeconds);
+        }
+
+        UpdateProtectionState(status.ProtectionState);
+        UpdateDnsHealth(status.UpstreamHealthy);
+        UpdateRuleCounts(status.RuleCounts);
+    }
+
+    /// <summary>Service gone: drop everything it last reported, so a dead service
+    /// can't keep showing as active and healthy.</summary>
+    private void ClearServiceStatus()
+    {
+        var neutral = new SolidColorBrush(Color.FromRgb(0x88, 0x90, 0xB8));
+
+        _serviceStartUtc = null;
+        UpdateProtectionState(null);
+
+        DnsHealthText.Text = "Waiting for service...";
+        DnsHealthText.Foreground = neutral;
+        DnsHealthSub.Text = "Health of the resolvers Obstruo forwards to";
+
+        BlocklistStatusText.Text = "Waiting for service...";
+        BlocklistStatusText.Foreground = neutral;
+        TileRulesText.Text = "Loading rule count...";
+        RuleCountText.Text = "—";
+        HealthRulesText.Text = "Loading rule count...";
+        BlocklistFooterText.Text = "Rule counts load from the service · domains masked by design";
+        CategoryChips.ItemsSource = null;
     }
 
     private void UpdateDnsHealth(bool healthy)
@@ -442,10 +476,15 @@ public partial class MainWindow : Window
 
     private void UpdateRuleCounts(Dictionary<string, int>? counts)
     {
-        if (counts is null || counts.Count == 0)
+        if (counts is null)
             return;   // pre-1.0.3 service — leave the loading placeholders
 
+        // Zero when every category is switched off: nothing is being filtered.
         var total = counts.Values.Sum();
+        BlocklistStatusText.Text = total > 0 ? "Charlie-Beta4377 · Loaded" : "No rules active";
+        BlocklistStatusText.Foreground = new SolidColorBrush(total > 0
+            ? Color.FromRgb(0x60, 0xC8, 0x88)
+            : Color.FromRgb(0xF5, 0x9E, 0x0B));
         TileRulesText.Text = $"{total:N0} rules · Ships with app updates";
         RuleCountText.Text = total.ToString("N0");
         HealthRulesText.Text = $"{total:N0} rules loaded · Updates ship with new versions";
@@ -769,10 +808,11 @@ public partial class MainWindow : Window
             : "Connecting to service...";
 
         if (!connected)
-            SetThreatLevel("UNKNOWN", Color.FromRgb(0x88, 0x90, 0xB8));
+            ClearServiceStatus();
     }
 
-    private void UpdateProtectionState(ProtectionState state)
+    /// <param name="state">Null while the service is not connected.</param>
+    private void UpdateProtectionState(ProtectionState? state)
     {
         var (label, chipBg, chipFg) = state switch
         {
@@ -788,6 +828,26 @@ public partial class MainWindow : Window
         ProtectionChip.Background = new SolidColorBrush(chipBg);
         ProtectionStateText.Foreground = new SolidColorBrush(chipFg);
         ProtectionDot.Fill = new SolidColorBrush(chipFg);
+
+        // Blocklist health card and the empty feed's message follow the same state
+        var active = state == ProtectionState.Active;
+        var healthFg = new SolidColorBrush(active ? Color.FromRgb(0x60, 0xC8, 0x88) : chipFg);
+        HealthText.Text = state is null ? "Waiting for service..." : $"Charlie-Beta4377 · {label}";
+        HealthText.Foreground = healthFg;
+        HealthIcon.Foreground = healthFg;
+        HealthCard.Background = new SolidColorBrush(active
+            ? Color.FromRgb(0x05, 0x0E, 0x08)
+            : Color.FromRgb(0x05, 0x0B, 0x15));
+        HealthCard.BorderBrush = new SolidColorBrush(active
+            ? Color.FromRgb(0x1A, 0x40, 0x28)
+            : Color.FromRgb(0x1B, 0x1F, 0x2C));
+        EmptyStateText.Text = state switch
+        {
+            null => "Waiting for service...",
+            ProtectionState.Active => "Protection is active — blocked domains will appear here in real time.",
+            ProtectionState.DisabledTemporary => "Protection is paused — nothing is being blocked right now.",
+            _ => $"Protection status: {label}",
+        };
 
         // Stop/Resume button follows the pause state
         _isPaused = state == ProtectionState.DisabledTemporary;

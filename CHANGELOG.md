@@ -7,6 +7,10 @@
 - **Remove a custom block.** Blocks you added yourself can now be removed from the Blocklist card or from a blocked item's details, with your PIN or password. The service always supported this, but the dashboard had no button for it.
 - **Custom blocks have their own category row and feed filter.** They were counted in the total but shown nowhere.
 
+## ✏️ Changed
+
+- **The app is now called Obstruo Resolve** in every window, the installer, Windows' list of installed apps, and the legal documents. Upgrading also renames the Windows service to "Obstruo Resolve DNS Filter". Install folder, settings, and data stay where they are.
+
 ## 🛠️ Fixed
 
 - **One incident per attempt, not per lookup.** Repeat lookups of the same site from the same device within an hour join the incident that is already open. An installed VPN client retries constantly and would otherwise open one every time.

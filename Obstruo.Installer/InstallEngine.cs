@@ -117,7 +117,7 @@ internal sealed class InstallPayload
 internal sealed class InstallEngine
 {
     private const string ServiceName = "ObstruoService";
-    private const string ServiceDisplay = "Obstruo Security DNS Filter";
+    private const string ServiceDisplay = "Obstruo Resolve DNS Filter";
     private const string ServiceDesc = "DNS-layer content filtering and parental control.";
     private static readonly string CurrentVersion = Obstruo.Shared.ObstruoVersion.Current;
     private const string RegKeyPath = @"SOFTWARE\Obstruo";
@@ -217,7 +217,7 @@ internal sealed class InstallEngine
 
         if (mode == InstallMode.SameVersion)
         {
-            Report(2, $"Obstruo Security {CurrentVersion} is already installed.",
+            Report(2, $"Obstruo Resolve {CurrentVersion} is already installed.",
                 InstallStatus.Warning);
             return true;
         }
@@ -283,6 +283,12 @@ internal sealed class InstallEngine
 
             ConfigureServiceAutoRestart();
         }
+        else
+        {
+            // Installs from before v1.0.5 registered the old product name.
+            // Cosmetic, so a failure never blocks the upgrade.
+            RunSc($"config {ServiceName} DisplayName=\"{ServiceDisplay}\"");
+        }
 
         Report(4, "Service registered.", InstallStatus.StepComplete);
         _ct.ThrowIfCancellationRequested();
@@ -342,7 +348,7 @@ internal sealed class InstallEngine
         ClearPartialInstallFlag();
         _pastPointOfNoReturn = false;
 
-        Report(8, "Obstruo Security installed successfully.", InstallStatus.Complete);
+        Report(8, "Obstruo Resolve installed successfully.", InstallStatus.Complete);
 
         // UI launch is handled exclusively by the installer window's
         // "Finish Setup" button (with --first-run). The engine does not launch it.

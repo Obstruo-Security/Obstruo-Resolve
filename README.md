@@ -17,7 +17,7 @@ self-control — manage rules behind a PIN. Nothing leaves the machine: all
 configuration, blocklist data, and history live in an encrypted local database.
 
 > Formerly named **Obstruo Security**, which is now the name of the project family.
-> The app itself still shows the old name until its next release.
+> Downloads up to v1.0.4 still show the old name in the app.
 
 *Platform: Windows 10/11 · Runtime: .NET 10 · Architecture: x64*
 

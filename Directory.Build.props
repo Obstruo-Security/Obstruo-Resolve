@@ -19,7 +19,7 @@
       (guarded by ObstruoVersionTests.AssemblyVersion_MatchesVersionConstant). Without
       this the SDK defaults to 1.0.0, which is why v1.0.1 shipped stamped "1.0.0+<commit>".
     -->
-    <Version>1.0.4</Version>
+    <Version>1.0.5</Version>
   </PropertyGroup>
 
   <!--

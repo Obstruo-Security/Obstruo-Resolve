@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="Obstruo Security — Installer"
+        Title="Obstruo Resolve — Installer"
         Height="620" Width="920"
         MinHeight="620" MinWidth="920"
         WindowStartupLocation="CenterScreen"
@@ -43,7 +43,7 @@
                                Width="28" Height="28"
                                RenderOptions.BitmapScalingMode="HighQuality"
                                Margin="0 0 10 0"/>
-                        <TextBlock Text="OBSTRUO SECURITY"
+                        <TextBlock Text="OBSTRUO RESOLVE"
                                    FontFamily="{StaticResource FontPrimary}"
                                    FontSize="13"
                                    FontWeight="SemiBold"
@@ -242,7 +242,7 @@
                                    FontWeight="SemiBold"
                                    Foreground="{StaticResource BrushTextPrimary}"/>
                         <TextBlock x:Name="TxtSubheading"
-                                   Text="Obstruo Security will be installed on this machine."
+                                   Text="Obstruo Resolve will be installed on this machine."
                                    FontFamily="{StaticResource FontPrimary}"
                                    FontSize="13"
                                    Foreground="{StaticResource BrushTextMuted}"
@@ -370,7 +370,7 @@
                                    FontSize="24"
                                    FontWeight="SemiBold"
                                    Foreground="{StaticResource BrushTextPrimary}"/>
-                        <TextBlock Text="Please review the End User License Agreement. You must accept it to install Obstruo Security."
+                        <TextBlock Text="Please review the End User License Agreement. You must accept it to install Obstruo Resolve."
                                    FontFamily="{StaticResource FontPrimary}"
                                    FontSize="13"
                                    Foreground="{StaticResource BrushTextMuted}"

@@ -1,5 +1,5 @@
 PRIVACY POLICY
-Obstruo Security
+Obstruo Resolve
 
 Version: 1.0 (PENDING FINAL REVIEW — see docs/LEGAL-CHECKLIST.md)
 Effective Date: [EFFECTIVE DATE]
@@ -9,14 +9,14 @@ Contact: obstruo.software@gmail.com
 --------------------------------------------------------------------------
 1. THE SHORT VERSION
 
-Obstruo Security processes your DNS activity entirely on your own computer. Your browsing data, DNS logs, and credentials are stored locally in encrypted form and are never transmitted to DarkNem4377. We operate no servers, no accounts, no analytics, and no telemetry, and the Software does not phone home to us.
+Obstruo Resolve processes your DNS activity entirely on your own computer. Your browsing data, DNS logs, and credentials are stored locally in encrypted form and are never transmitted to DarkNem4377. We operate no servers, no accounts, no analytics, and no telemetry, and the Software does not phone home to us.
 
 The Software makes only two kinds of outbound connection, both from your device and neither to DarkNem4377: (a) ordinary DNS resolution, forwarded to the same upstream resolvers your device already used; and (b) an optional blocklist-feed download, only if you configure one. Both are described in Section 4.
 
 --------------------------------------------------------------------------
 2. WHO WE ARE
 
-DarkNem4377 is the publisher of Obstruo Security, a DNS-layer content filtering and parental-control application for Windows ("the Software"). This Privacy Policy explains what data the Software processes, where that data lives, and what — if anything — leaves your device.
+DarkNem4377 is the publisher of Obstruo Resolve, a DNS-layer content filtering and parental-control application for Windows ("the Software"). This Privacy Policy explains what data the Software processes, where that data lives, and what — if anything — leaves your device.
 
 Because all activity data remains on your device and is never transmitted to us, DarkNem4377 does not hold, access, or process your personal data on any server. To the extent data-protection laws such as the EU/UK General Data Protection Regulation (GDPR) apply, the person who installs and administers the Software on a device is the party in control of that device's data — not DarkNem4377.
 
@@ -85,4 +85,4 @@ If the Software's data practices ever change — for example, if a future versio
 Questions about this Policy or the Software's data practices: obstruo.software@gmail.com.
 
 --------------------------------------------------------------------------
-Obstruo Security — © 2026 DarkNem4377 · Licensed under Apache-2.0.
+Obstruo Resolve — © 2026 DarkNem4377 · Licensed under Apache-2.0.

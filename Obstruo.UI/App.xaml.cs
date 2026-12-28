@@ -54,8 +54,8 @@ public partial class App : Application
             {
                 MessageBox.Show(
                     "Cannot reach the Obstruo service, so uninstall is unavailable.\n\n" +
-                    "Check that 'Obstruo Security Service' is running and try again.",
-                    "Obstruo Security — Uninstall",
+                    "Check that 'Obstruo Resolve DNS Filter' is running and try again.",
+                    "Obstruo Resolve — Uninstall",
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
                 Shutdown();
@@ -143,8 +143,8 @@ public partial class App : Application
                 MessageBox.Show(
                     "Cannot reach the Obstruo service.\n\n" +
                     "The service may be stopped or still starting. " +
-                    "Check that 'Obstruo Security Service' is running, then launch the dashboard again.",
-                    "Obstruo Security — Service Unavailable",
+                    "Check that 'Obstruo Resolve DNS Filter' is running, then launch the dashboard again.",
+                    "Obstruo Resolve — Service Unavailable",
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
                 Shutdown();
@@ -201,7 +201,7 @@ public partial class App : Application
             _services?.GetService<ILogger<App>>()?.LogError(ex, "Startup flow failed");
             MessageBox.Show(
                 $"Obstruo failed to start:\n\n{ex.Message}",
-                "Obstruo Security — Startup Error",
+                "Obstruo Resolve — Startup Error",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
             Shutdown();
@@ -279,7 +279,7 @@ public partial class App : Application
                 "Setting up Obstruo needs administrator approval — this stops a standard " +
                 "user from changing your PIN and password.\n\n" +
                 "Obstruo will now close. Relaunch it and approve the prompt to finish setup.",
-                "Obstruo Security — Setup Requires Administrator",
+                "Obstruo Resolve — Setup Requires Administrator",
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning);
         }

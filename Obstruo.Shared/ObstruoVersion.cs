@@ -8,12 +8,12 @@ namespace Obstruo.Shared;
 public static class ObstruoVersion
 {
     /// <summary>Product version — drives upgrade detection and the DB seed.</summary>
-    public const string Current = "1.0.4";
+    public const string Current = "1.0.5";
 
     /// <summary>EULA revision recorded on acceptance.</summary>
     public const string EulaVersion = "1.0";
 
-    public const string ProductName = "Obstruo Security";
+    public const string ProductName = "Obstruo Resolve";
     public const string Publisher = "DarkNem4377";
 
     /// <summary>

@@ -224,7 +224,7 @@ public sealed class AuthService
         try
         {
             var result = await UserConsentVerifier.RequestVerificationAsync(
-                "Verify your identity to access Obstruo Security");
+                "Verify your identity to access Obstruo Resolve");
 
             _logger.LogInformation("Windows Hello result: {Result}", result);
 

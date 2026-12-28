@@ -100,7 +100,7 @@ public partial class InstallerWindow : Window
         TxtEula.Text =
             "ERROR: The License Agreement could not be loaded.\n\n" +
             "This installer appears to be damaged. Installation cannot continue.\n" +
-            "Please download a fresh copy of the Obstruo Security installer.";
+            "Please download a fresh copy of the Obstruo Resolve installer.";
 
         ChkAgree.IsEnabled = false;
         BtnAccept.IsEnabled = false;

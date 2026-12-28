@@ -1,9 +1,9 @@
 ==============================================================================
                         THIRD-PARTY SOFTWARE NOTICES
-                              Obstruo Security
+                              Obstruo Resolve
 ==============================================================================
 
-Obstruo Security incorporates the third-party open-source components listed
+Obstruo Resolve incorporates the third-party open-source components listed
 below. Each component is the property of its respective copyright holders and
 is licensed to you under its own license terms, reproduced in full in this
 file. These notices are provided in compliance with those licenses.

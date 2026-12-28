@@ -96,8 +96,8 @@ public partial class SettingsWindow : Window
         var version = string.IsNullOrWhiteSpace(snapshot.Version) ? "?" : snapshot.Version;
         var commit = string.IsNullOrWhiteSpace(snapshot.BuildCommit) ? "unknown" : snapshot.BuildCommit;
         BuildInfoText.Text = commit == "unknown"
-            ? $"Obstruo Security v{version}"
-            : $"Obstruo Security v{version} · build {commit}";
+            ? $"Obstruo Resolve v{version}"
+            : $"Obstruo Resolve v{version} · build {commit}";
     }
 
     private static string Get(Dictionary<string, string> c, string key, string fallback)

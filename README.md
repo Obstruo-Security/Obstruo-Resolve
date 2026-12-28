@@ -1,3 +1,5 @@
+![Obstruo Resolve logo: a winged vault lock with a keyhole above the Obstruo Resolve name](readme-assets/obstruo-resolve.webp)
+
 # Obstruo Resolve
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
